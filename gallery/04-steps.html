@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">A release day plan: a timeline of the day, a checklist to finish before the build, and the four steps of the rollout.</h2>
+<div class="k">
+  <div class="k-split">
+    <ol class="k-timeline">
+      <li><time>09:00</time><div><b>Code freeze</b><small>Only fixes go in after this</small></div></li>
+      <li class="k-on"><time>11:30</time><div><b>Release build</b><small>About 20 minutes</small></div></li>
+      <li><time>13:00</time><div><b>Roll out to 10%</b><small>Watch the error rate for an hour</small></div></li>
+      <li><time>16:00</time><div><b>Roll out to everyone</b></div></li>
+    </ol>
+    <div class="k-card">
+      <div class="k-row k-between"><span class="k-title">Before the build</span><span class="k-sub"><span data-out="done">1</span> of <span data-out="done_of">4</span></span></div>
+      <i class="k-progress" data-var="done_pct" style="--v:25"></i>
+      <ul class="k-check" data-count="done">
+        <li><label><input type="checkbox" checked><span>Tests pass on main</span></label></li>
+        <li><label><input type="checkbox"><span>Version number bumped</span></label></li>
+        <li><label><input type="checkbox"><span>Release notes written</span></label></li>
+        <li><label><input type="checkbox"><span>Rollback tested</span></label></li>
+      </ul>
+      <div class="k-row"><button type="button" class="k-btn k-sm" data-timer="1200" data-done="Build should be done">Start a 20 minute timer</button></div>
+    </div>
+  </div>
+  <ol class="k-steps">
+    <li><div><b>Tag the commit</b><small>The tag is what the build picks up.</small></div></li>
+    <li class="k-on"><div><b>Wait for the build</b><small>It publishes the package when it turns green.</small></div></li>
+    <li><div><b>Open the rollout at 10%</b><small>Stop here if errors rise.</small></div></li>
+    <li><div><b>Open it to everyone</b></div></li>
+  </ol>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.js"></script>

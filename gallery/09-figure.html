@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">A voltage divider: two resistors in series across the input, with the output taken across the lower one.</h2>
+<div class="k">
+  <figure class="k-fig">
+    <svg viewBox="0 0 340 200" width="100%" style="max-width:440px" role="img" aria-label="Voltage divider circuit">
+      <path class="arr" d="M70 30H190V52M190 96V112M190 156V176H70"/>
+      <path class="arr" d="M190 104H270"/>
+      <rect class="box" x="174" y="52" width="32" height="44" rx="4"/>
+      <rect class="box" x="174" y="112" width="32" height="44" rx="4"/>
+      <text class="th" x="190" y="79" text-anchor="middle">R1</text>
+      <text class="th" x="190" y="139" text-anchor="middle">R2</text>
+      <text class="t" x="60" y="35" text-anchor="end">Vin</text>
+      <text class="t" x="60" y="181" text-anchor="end">0 V</text>
+      <text class="t" x="278" y="109">Vout</text>
+      <g class="c-blue"><circle cx="96" cy="30" r="10"/><text class="th" x="96" y="35" text-anchor="middle">1</text></g>
+      <g class="c-blue"><circle cx="228" cy="74" r="10"/><text class="th" x="228" y="79" text-anchor="middle">2</text></g>
+      <g class="c-blue"><circle cx="236" cy="134" r="10"/><text class="th" x="236" y="139" text-anchor="middle">3</text></g>
+    </svg>
+    <ol class="k-caps">
+      <li><div><b>The input sits across both</b><small>All of Vin drops over R1 and R2 together.</small></div></li>
+      <li><div><b>One current through both</b><small>They are in series, so each takes a share of the voltage in proportion to its resistance.</small></div></li>
+      <li><div><b>The output is R2's share</b><small>Vout = Vin × R2 ÷ (R1 + R2), as long as nothing heavy is connected to it.</small></div></li>
+    </ol>
+  </figure>
+</div>

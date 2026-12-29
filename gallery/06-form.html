@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">Four questions about a team wiki, each with a suggested answer already picked and a box for a note.</h2>
+<div class="k">
+  <form class="k-form" data-title="Round 1 answers">
+    <fieldset class="k-q" data-k="Who writes">
+      <legend>Who should be able to edit pages?</legend>
+      <p class="k-why">It decides whether the wiki needs accounts at all.</p>
+      <label class="k-opt"><input type="radio" name="q1" data-s checked><span><b>The whole team</b><i class="k-tag">Suggested</i><small>Anyone signed in can fix a page on the spot. It needs sign-in.</small></span></label>
+      <label class="k-opt"><input type="radio" name="q1"><span><b>A few editors</b><small>Fewer mistakes, but fixes wait for an editor.</small></span></label>
+      <label class="k-opt"><input type="radio" name="q1"><span><b>Just me</b><i class="k-tag k-warn">Hard to undo</i><small>No accounts to build. Opening it up later means rebuilding the storage.</small></span></label>
+      <input type="text" class="k-in" aria-label="Who writes: something else, or a note" placeholder="Something else, or a note">
+    </fieldset>
+    <fieldset class="k-q" data-k="First page">
+      <legend>What should the first page look like?</legend>
+      <p class="k-why">It sets the tone of everything written after it.</p>
+      <div class="k-tiles">
+        <label class="k-opt"><input type="radio" name="q2" data-s checked><span><b>Short cards</b><i class="k-tag">Suggested</i><span class="k-sample k-card k-g1"><span class="k-title">Deploys</span><span class="k-sub">Three steps and one warning</span></span></span></label>
+        <label class="k-opt"><input type="radio" name="q2"><span><b>Long articles</b><span class="k-sample k-card k-g1"><span class="k-title">How we deploy</span><span class="k-sub">Background, history, every case, in full paragraphs</span></span></span></label>
+      </div>
+      <input type="text" class="k-in" aria-label="First page: something else, or a note" placeholder="Something else, or a note">
+    </fieldset>
+    <fieldset class="k-q" data-k="Must have">
+      <legend>What must the first version have?</legend>
+      <p class="k-why">Each one adds about a week. Pick all that apply.</p>
+      <label class="k-opt k-multi"><input type="checkbox" data-s checked><span><b>Search</b><i class="k-tag">Suggested</i><small>Without it nobody finds a page twice.</small></span></label>
+      <label class="k-opt k-multi"><input type="checkbox"><span><b>Page history</b><small>See who changed what, and roll it back.</small></span></label>
+      <label class="k-opt k-multi"><input type="checkbox"><span><b>Comments</b><small>Questions stay next to the page they are about.</small></span></label>
+      <input type="text" class="k-in" aria-label="Must have: something else, or a note" placeholder="Something else, or a note">
+    </fieldset>
+    <fieldset class="k-q" data-k="Pages at launch">
+      <legend>How many pages should be ready on day one?</legend>
+      <p class="k-why">I would write these from your existing docs. More pages, later launch.</p>
+      <div class="k-field"><label for="q4">Pages</label><input type="range" id="q4" name="q4" min="5" max="60" step="5" value="20" data-unit="pages"><output data-out="q4">20</output></div>
+      <input type="text" class="k-in" aria-label="Pages at launch: a note" placeholder="A note, if you have one">
+    </fieldset>
+    <div class="k-foot"><span data-changed aria-live="polite">All my suggestions kept</span><button type="button" class="k-btn k-primary" data-submit>Send answers</button></div>
+    <p class="k-sent"></p>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.js"></script>

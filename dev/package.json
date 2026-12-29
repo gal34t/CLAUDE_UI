@@ -1,0 +1,11 @@
+{
+  "name": "claude-ui-dev",
+  "private": true,
+  "description": "Preview and build tools for the CLAUDE_UI kit. Nothing here ships to widgets.",
+  "devDependencies": {
+    "@fontsource/heebo": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@tabler/icons-webfont": "^3.0.0",
+    "esbuild": "^0.28.0"
+  }
+}

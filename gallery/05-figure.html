@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">Binary search for 26 in nine sorted numbers, step by step: each step checks the middle of the range that is left and drops the half that cannot hold it.</h2>
+<div class="k">
+  <div class="k-row k-between">
+    <div class="k-seg" role="radiogroup" aria-label="Step"><label><input type="radio" name="step" value="1" checked>Step 1</label><label><input type="radio" name="step" value="2">Step 2</label><label><input type="radio" name="step" value="3">Step 3</label></div>
+    <span class="k-sub">Looking for <b class="k-c-accent">26</b></span>
+  </div>
+  <div class="k-stack k-g1">
+    <div class="k-cells">
+      <b data-dim="step>1">3</b><b data-dim="step>1">8</b><b data-dim="step>1">12</b><b data-dim="step>1">17</b><b data-on="step=1" data-dim="step>1" class="k-on">21</b><b data-on="step=3">26</b><b data-on="step=2" data-dim="step=3">30</b><b data-dim="step>2">35</b><b data-dim="step>2">41</b>
+    </div>
+    <div class="k-cells k-labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  </div>
+  <div class="k-grid">
+    <div class="k-card k-stat"><span>Range left</span><b><span data-show="step=1">0 to 8</span><span data-show="step=2" hidden>5 to 8</span><span data-show="step=3" hidden>5 to 5</span></b></div>
+    <div class="k-card k-stat k-key"><span>Middle</span><b><span data-show="step=1">21</span><span data-show="step=2" hidden>30</span><span data-show="step=3" hidden>26</span></b></div>
+    <div class="k-card k-g1"><span class="k-sub">So</span><span class="k-title"><span data-show="step=1">21 is too small: drop the left half</span><span data-show="step=2" hidden>30 is too big: drop the right part</span><span data-show="step=3" hidden>Found it at index 5</span></span></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.js"></script>

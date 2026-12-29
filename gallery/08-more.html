@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">More blocks: notes in four tones, a flow, a tree, a filtered list, flash cards, an accordion, a quote, code and small inline pieces.</h2>
+<div class="k">
+  <div class="k-grid" style="--k-min:240px">
+    <p class="k-note"><b>Note</b>A plain remark that belongs next to the answer.</p>
+    <p class="k-note k-accent"><b>Key point</b>The one thing to remember from this block.</p>
+    <p class="k-note k-ok"><b>Works</b>This combination is safe to use.</p>
+    <p class="k-note k-warn"><b>Careful</b>This step cannot be undone.</p>
+  </div>
+  <ol class="k-flow"><li>Request</li><li>Load balancer</li><li class="k-on">App server</li><li>Cache</li><li>Database</li></ol>
+  <div class="k-split">
+    <div class="k-stack">
+      <div class="k-chips" role="group" aria-label="Show"><label><input type="radio" name="kind" value="all" checked>All</label><label><input type="radio" name="kind" value="fruit">Fruit</label><label><input type="radio" name="kind" value="veg">Vegetables</label></div>
+      <ul class="k-list">
+        <li data-show="kind=all|fruit"><span>Apples<small>Keep in the fridge drawer</small></span><b class="k-num">4 weeks</b></li>
+        <li data-show="kind=all|veg"><span>Carrots<small>Cut the tops off first</small></span><b class="k-num">3 weeks</b></li>
+        <li data-show="kind=all|fruit"><span>Bananas<small>On the counter, away from other fruit</small></span><b class="k-num">5 days</b></li>
+        <li data-show="kind=all|veg"><span>Lettuce<small>Wrapped in a dry towel</small></span><b class="k-num">1 week</b></li>
+      </ul>
+    </div>
+    <div class="k-stack">
+      <ul class="k-tree k-mono"><li>project<ul><li>src<ul><li>main.c</li><li>util.c</li></ul></li><li>include<ul><li>util.h</li></ul></li><li>Makefile</li></ul></li></ul>
+      <pre class="k-code">int add(int a, int b) {
+    <mark>return a + b;</mark>
+}</pre>
+      <p class="k-sub">Press <span class="k-kbd">Ctrl</span> <span class="k-kbd">B</span> to build. A <span class="k-tip" tabindex="0" data-tip="A file that lists what each header and function is called, so other files can use them.">header</span> holds the declarations.</p>
+    </div>
+  </div>
+  <div class="k-pager k-stack">
+    <div class="k-pages">
+      <details class="k-flip"><summary>What does a linker do?</summary><p>It joins the compiled files into one program and fills in the addresses each one left open.</p></details>
+      <details class="k-flip"><summary>What is a header file for?</summary><p>It tells other files what exists, without saying how it works.</p></details>
+      <details class="k-flip"><summary>Why does a missing semicolon confuse the compiler?</summary><p>The statement runs on into the next line, so the error is reported one line late.</p></details>
+    </div>
+    <div class="k-row k-between"><button type="button" class="k-btn k-sm" data-go="-1" aria-label="Previous card"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><span class="k-sub" data-page>1 / 3</span><button type="button" class="k-btn k-sm" data-go="1" aria-label="Next card"><i class="ti ti-chevron-right" aria-hidden="true"></i></button></div>
+  </div>
+  <div class="k-split">
+    <div>
+      <details class="k-acc" open><summary>Does it work offline?</summary><p>Yes. Everything is saved on the device and synced when a connection is back.</p></details>
+      <details class="k-acc"><summary>Can two people edit at once?</summary><p>Yes, each change is merged as it arrives.</p></details>
+      <details class="k-acc"><summary>Where is the data kept?</summary><p>In the region you pick when you create the workspace.</p></details>
+    </div>
+    <div class="k-stack">
+      <blockquote class="k-quote">A pull quote sits here, in the voice font.<cite>Where it comes from</cite></blockquote>
+      <div class="k-row"><label class="k-toggle"><input type="checkbox" name="metric" checked>Metric units</label><span class="k-stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><output data-out="n">4</output><button type="button" data-step="1" aria-label="More">+</button><input type="hidden" name="n" value="4" min="1" max="12"></span><span class="k-sub">servings</span></div>
+      <div class="k-row"><span class="k-avatar">CU</span><span class="k-badge k-accent">New</span><span class="k-badge k-ok">Stable</span><span class="k-badge k-warn">Beta</span><span class="k-badge k-bad">Removed</span><span class="k-badge k-h-purple k-accent">Purple</span></div>
+      <div class="k-pros"><ul class="k-plus"><li>Fast to set up</li><li>No server to run</li></ul><ul class="k-minus"><li>One user at a time</li><li>No search</li></ul></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.js"></script>

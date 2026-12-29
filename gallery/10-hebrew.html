@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.he.min.css">
+<h2 class="sr-only">מחשבון נגד ל-LED: ספק של 5 וולט, LED אדום וזרם של 20 מיליאמפר צריכים נגד של 150 אוהם.</h2>
+<div class="k" dir="rtl">
+  <div class="k-controls">
+    <div class="k-field"><label for="hvs">מתח הספק</label><input type="range" id="hvs" name="vs" min="3" max="24" step="0.1" value="5"><output dir="ltr"><span data-out="vs" data-d="1">5.0</span> V</output></div>
+    <div class="k-field"><label for="hma">זרם</label><input type="range" id="hma" name="ma" min="1" max="30" step="1" value="20"><output dir="ltr"><span data-out="ma">20</span> mA</output></div>
+    <div class="k-row"><span class="k-sub">צבע</span>
+      <div class="k-seg" role="radiogroup" aria-label="צבע ה-LED"><label><input type="radio" name="vf" value="2" checked>אדום · <bdi dir="ltr">2.0 V</bdi></label><label><input type="radio" name="vf" value="2.1">צהוב · <bdi dir="ltr">2.1 V</bdi></label><label><input type="radio" name="vf" value="3.2">כחול או לבן · <bdi dir="ltr">3.2 V</bdi></label></div>
+    </div>
+  </div>
+  <div class="k-split">
+    <div class="k-stack k-g1" aria-live="polite" aria-atomic="true">
+      <span class="k-sub">הנגד שצריך</span>
+      <span class="k-hero"><bdi dir="ltr"><span data-out="std">150</span><small>Ω</small></bdi></span>
+      <span class="k-sub">הערך התקני הראשון שלא נמוך מהערך המדויק.</span>
+    </div>
+    <dl class="k-kv k-lines">
+      <dt>הערך המדויק</dt><dd><bdi dir="ltr"><span data-out="exact" data-d="1">150.0</span> Ω</bdi></dd>
+      <dt>הזרם עם הנגד הזה</dt><dd><bdi dir="ltr"><span data-out="real" data-d="1">20.0</span> mA</bdi></dd>
+      <dt>ההספק על הנגד</dt><dd><bdi dir="ltr"><span data-out="mw" data-d="0">60</span> mW</bdi></dd>
+    </dl>
+  </div>
+  <p class="k-note k-warn" data-show="!ok" hidden>מתח הספק לא גבוה מהמתח הקדמי של ה-LED, אז הוא לא יידלק.</p>
+  <ol class="k-flow"><li>ספק</li><li class="k-on">נגד</li><li>LED</li><li>אדמה</li></ol>
+  <form class="k-form" data-title="תשובות לסבב 1">
+    <fieldset class="k-q" data-k="מקור המתח">
+      <legend>ממה המעגל יקבל מתח?</legend>
+      <p class="k-why">זה קובע כמה הספק הנגד יצטרך לפזר.</p>
+      <label class="k-opt"><input type="radio" name="hq1" data-s checked><span><b>USB, 5 וולט</b><i class="k-tag">מומלץ</i><small>הכי פשוט, וכל מטען מתאים.</small></span></label>
+      <label class="k-opt"><input type="radio" name="hq1"><span><b>סוללת 9 וולט</b><i class="k-tag k-warn">קשה לשנות אחר כך</i><small>נייד, אבל הנגד מתחמם יותר והסוללה נגמרת מהר.</small></span></label>
+      <input type="text" class="k-in" aria-label="מקור המתח: משהו אחר, או הערה" placeholder="משהו אחר, או הערה">
+    </fieldset>
+    <div class="k-foot"><span data-changed aria-live="polite">כל ההצעות שלי נשארו</span><button type="button" class="k-btn k-primary" data-submit>לשלוח תשובות</button></div>
+    <p class="k-sent"></p>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.js"></script>
+<script>
+K.calc(s=>{const E=[10,12,15,18,22,27,33,39,47,56,68,82],drop=s.vs-s.vf,exact=drop/(s.ma/1000);let std=0;if(exact>0){const d=Math.pow(10,Math.floor(Math.log10(exact)));std=(E.find(e=>e*d/10>=exact-1e-9)||100)*d/10}return{ok:exact>0,exact:Math.max(exact,0),std,real:std?drop/std*1000:0,mw:std?drop*drop/std*1000:0}})
+</script>

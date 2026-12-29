@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@1.0.0/kit.min.css">
+<h2 class="sr-only">TCP and UDP side by side: TCP guarantees ordered delivery at a higher cost, UDP sends with no guarantees and less overhead.</h2>
+<div class="k">
+  <div class="k-grid" style="--k-min:240px">
+    <div class="k-card">
+      <div class="k-head"><span class="k-icon"><i class="ti ti-arrows-exchange" aria-hidden="true"></i></span><div><div class="k-title">TCP</div><div class="k-sub">Sets up a connection first</div></div></div>
+      <dl class="k-kv k-lines"><dt>Delivery</dt><dd>Guaranteed, in order</dd><dt>A lost packet</dt><dd>Is sent again</dd><dt>Header</dt><dd>20 bytes or more</dd><dt>Overhead</dt><dd><span class="k-meter"><i class="k-on"></i><i class="k-on"></i><i class="k-on"></i></span></dd></dl>
+      <div class="k-row"><span class="k-badge">Web pages</span><span class="k-badge">Email</span><span class="k-badge">SSH</span></div>
+    </div>
+    <div class="k-card k-h-teal">
+      <div class="k-head"><span class="k-icon"><i class="ti ti-bolt" aria-hidden="true"></i></span><div><div class="k-title">UDP</div><div class="k-sub">Just sends</div></div></div>
+      <dl class="k-kv k-lines"><dt>Delivery</dt><dd>Best effort, any order</dd><dt>A lost packet</dt><dd>Stays lost</dd><dt>Header</dt><dd>8 bytes</dd><dt>Overhead</dt><dd><span class="k-meter"><i class="k-on"></i><i></i><i></i></span></dd></dl>
+      <div class="k-row"><span class="k-badge">DNS</span><span class="k-badge">Calls</span><span class="k-badge">Games</span></div>
+    </div>
+  </div>
+</div>
