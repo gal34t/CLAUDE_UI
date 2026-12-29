@@ -5,14 +5,14 @@ A small kit of stackable blocks for the widgets Claude draws inside a chat answe
 It is unofficial: not made or endorsed by Anthropic. It only uses the color and type tokens the Claude app already gives every widget, so a widget built with it follows the app's light and dark modes and looks like part of the page.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e337599/kit.min.css">
 <div class="k">
   <div class="k-grid">
     <div class="k-card k-stat"><span>On the box</span><b>1 TB</b></div>
     <div class="k-card k-stat k-key"><span>In the system</span><b>931 GiB</b></div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e337599/kit.min.js"></script>
 ```
 
 | File | Size, gzipped | For |
@@ -206,12 +206,12 @@ python3 dev/release.py             # point the docs at the newest build
 **Releasing.** A widget loads the kit at one exact commit, so a release never changes under an old chat.
 
 1. Bump the version in `kit.css` and `kit.js`, run the tests, build.
-2. Commit. That commit's hash is the release.
+2. Commit. That commit's hash is the release, and its first seven characters are enough for the address.
 3. `python3 dev/release.py` points this README and the gallery at it. Commit that too.
 
-| Version | Address |
-|---|---|
-| 1.0.0 | `@e33759961878b57664f92422c608d8c0fc7b2ced` |
+| Version | Address | Full commit |
+|---|---|---|
+| 1.0.0 | `@e337599` | `e33759961878b57664f92422c608d8c0fc7b2ced` |
 
 A git tag works as well and gives a shorter address (`@1.0.1`).
 

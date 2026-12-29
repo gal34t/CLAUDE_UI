@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.he.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e337599/kit.he.min.css">
 <h2 class="sr-only">מחשבון נגד ל-LED: ספק של 5 וולט, LED אדום וזרם של 20 מיליאמפר צריכים נגד של 150 אוהם.</h2>
 <div class="k" dir="rtl">
   <div class="k-controls">
@@ -34,7 +34,7 @@
     <p class="k-sent"></p>
   </form>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e337599/kit.min.js"></script>
 <script>
 K.calc(s=>{const E=[10,12,15,18,22,27,33,39,47,56,68,82],drop=s.vs-s.vf,exact=drop/(s.ma/1000);let std=0;if(exact>0){const d=Math.pow(10,Math.floor(Math.log10(exact)));std=(E.find(e=>e*d/10>=exact-1e-9)||100)*d/10}return{ok:exact>0,exact:Math.max(exact,0),std,real:std?drop/std*1000:0,mw:std?drop*drop/std*1000:0}})
 </script>
