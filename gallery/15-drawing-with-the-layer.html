@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.css">
 <h2 class="sr-only">Electric flux through a flat plate. Field lines run left to right, and the flux counts the lines that pass through the plate. At a 30 degree tilt, 300 N/C and 2 square metres it is 520 N·m²/C.</h2>
 <div class="k">
   <figure class="k-fig">
@@ -20,7 +20,7 @@
     <li><div><b>The normal</b><small>The tilt is the angle between it and the field.</small></div></li>
   </ol>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.full.min.js"></script>
 <script>
 K.calc(s => { const c = Math.cos(s.th * Math.PI / 180); return {flux: Math.round(s.e * s.a * c), pct: Math.round(c * 100)}; });
 K.geo('#fx', (o, s) => { const r = s.th * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), h = s.a / 2, d = 100 / s.e, m = Math.floor(4 / d) - 1 | 1, v = [];

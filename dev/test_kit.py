@@ -149,6 +149,14 @@ with sync_playwright() as p:
 
     b.close()
 
+gallery = sorted((REPO / 'gallery').glob('[0-9]*.html'))
+line = lambda f, kind: re.findall(r'CLAUDE_UI@([^/"]+)/(kit[\w.]*\.' + kind + ')"', f.read_text())
+check('gallery: every widget loads one stylesheet and one script of the kit, the script for its guard',
+      [f.name for f in gallery if len(line(f, 'css')) != 1 or len(line(f, 'js')) != 1], [])
+check('gallery: all of them from one address', len({r for f in gallery for r, _ in line(f, 'css') + line(f, 'js')}), 1)
+check('gallery: a widget that draws with the layer loads the script that has it',
+      [f.name for f in gallery if ('K.plot(' in f.read_text() or 'K.geo(' in f.read_text()) != (line(f, 'js')[:1] == [(line(f, 'css')[0][0], 'kit.full.min.js')])], [])
+
 import asyncio, test_load, test_draw
 fails += test_draw.main()
 fails += asyncio.run(test_load.main())

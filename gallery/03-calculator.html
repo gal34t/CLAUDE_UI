@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.css">
 <h2 class="sr-only">LED resistor calculator: a 5 V supply, a red LED and 20 mA need a 150 ohm resistor.</h2>
 <div class="k">
   <div class="k-controls">
@@ -24,7 +24,7 @@
   <p class="k-note k-warn" data-show="mw>250" hidden>That is more heat than a standard ¼ W resistor can take. Use a ½ W one, or lower the current.</p>
   <p class="k-src">Forward voltages are typical values. Check the datasheet of your LED.</p>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.js"></script>
 <script>
 K.calc(s=>{const E=[10,12,15,18,22,27,33,39,47,56,68,82],drop=s.vs-s.vf,exact=drop/(s.ma/1000);let std=0;if(exact>0){const d=Math.pow(10,Math.floor(Math.log10(exact)));std=(E.find(e=>e*d/10>=exact-1e-9)||100)*d/10}return{ok:exact>0,exact:Math.max(exact,0),std,real:std?drop/std*1000:0,mw:std?drop*drop/std*1000:0}})
 </script>

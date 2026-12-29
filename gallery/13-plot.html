@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.css">
 <h2 class="sr-only">A capacitor charging through a resistor toward 5 volts. With a time constant of 2 seconds it reaches 63 percent, 3.16 volts, after 2 seconds, and comes within 1 percent of full after 9.2 seconds.</h2>
 <div class="k">
   <svg class="k-draw" id="rc" viewBox="0 0 560 336"></svg>
@@ -11,7 +11,7 @@
   </div>
   <div class="k-row"><button type="button" class="k-btn k-sm" data-send="Why does a charging capacitor reach 63% after one time constant?">Why 63%? ↗</button><button type="button" class="k-btn k-sm" data-send="Show the same capacitor discharging">Discharging ↗</button></div>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.full.min.js"></script>
 <script>
 K.calc(s => ({v1: 5 * (1 - 1 / Math.E), t99: s.tau * Math.log(100)}));
 K.plot('#rc', o => ({x: [0, 14], y: [0, 5.5], xl: 'time (s)', yl: 'voltage (V)',

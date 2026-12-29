@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.he.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.he.min.css">
 <h2 class="sr-only">קבל נטען דרך נגד עד 5 וולט. כשקבוע הזמן הוא 2 שניות, הוא מגיע ל-63% מהמתח, 3.16 וולט, אחרי 2 שניות, ול-99% אחרי 9.2 שניות.</h2>
 <div class="k" dir="rtl">
   <svg class="k-draw" id="rch" viewBox="0 0 560 336"></svg>
@@ -10,7 +10,7 @@
     <div class="k-field"><label for="htau">קבוע הזמן</label><input type="range" id="htau" name="tau" min="0.5" max="3" step="0.5" value="2"><output dir="ltr"><span data-out="tau" data-d="1">2.0</span> s</output></div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.full.min.js"></script>
 <script>
 K.calc(s => ({v1: 5 * (1 - 1 / Math.E), t99: s.tau * Math.log(100)}));
 K.plot('#rch', o => ({x: [0, 14], y: [0, 5.5], xl: 'זמן (שניות)', yl: 'מתח (V)',

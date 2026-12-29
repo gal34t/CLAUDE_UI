@@ -5,14 +5,14 @@ A small kit of stackable blocks for the widgets Claude draws inside a chat answe
 It is unofficial: not made or endorsed by Anthropic. It only uses the color and type tokens the Claude app already gives every widget, so a widget built with it follows the app's light and dark modes and looks like part of the page.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.css">
 <div class="k">
   <div class="k-grid">
     <div class="k-card k-stat"><span>On the box</span><b>1 TB</b></div>
     <div class="k-card k-stat k-key"><span>In the system</span><b>931 GiB</b></div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.min.js"></script>
 ```
 
 | File | Size, gzipped | For |
@@ -183,7 +183,7 @@ This is why the script line belongs in every widget, also in one where nothing r
 ```html
 <svg class="k-draw" id="rc" viewBox="0 0 560 336"></svg>
 …
-<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@kit-1.2/kit.full.min.js"></script>
 <script>
 K.plot('#rc', o => ({x: [0, 14], y: [0, 5.5], xl: 'time (s)', yl: 'voltage (V)',
   fn: [t => 5 * (1 - Math.exp(-t / o.tau)), 'v(t)'],
@@ -309,6 +309,7 @@ python3 dev/release.py             # point the docs at the release line and reco
 
 | Version | Line | Exact | Full commit |
 |---|---|---|---|
+| 1.2.0 | `@kit-1.2` | `@4697d83` | `4697d835df593a5ec2a5495e74f3106faaef26fe` |
 | 1.1.0 | | `@d7703bd` | `d7703bd33ee9256600079f69afdcb4663dbf634d` |
 | 1.0.0 | | `@e337599` | `e33759961878b57664f92422c608d8c0fc7b2ced` |
 
