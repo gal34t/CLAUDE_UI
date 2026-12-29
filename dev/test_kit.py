@@ -149,7 +149,8 @@ with sync_playwright() as p:
 
     b.close()
 
-import asyncio, test_load
+import asyncio, test_load, test_draw
+fails += test_draw.main()
 fails += asyncio.run(test_load.main())
 print(f'{fails} failed')
 sys.exit(fails)

@@ -1,4 +1,4 @@
-/* CLAUDE_UI kit runtime 1.1.0.
+/* CLAUDE_UI kit runtime 1.2.0.
    Wires a widget from its markup, so most widgets need no script of their own:
    - every named input inside .k is one value of the state (K.state)
    - K.calc(fn) adds computed values: fn(state) returns {key: value}
@@ -17,8 +17,8 @@
   'use strict';
   if (window.K && window.K.v) return;
   const D = document, calcs = [], draws = [], T0 = performance.now(), SELF = D.currentScript;
-  const K = window.K = { v: '1.1.0', state: {}, out: {}, sent: [], css: 'wait' };
-  const SHEET = /\/kit(\.he)?(\.min)?\.css(\?|$)/, SCRIPT = /\/kit(\.min)?\.js(\?|$)/;
+  const K = window.K = { v: '1.2.0', state: {}, out: {}, sent: [], css: 'wait' };
+  const SHEET = /\/kit(\.he)?(\.min)?\.css(\?|$)/, SCRIPT = /\/kit(\.full)?(\.min)?\.js(\?|$)/;
   const L = {
     en: { changed: '{n} changed from my suggestions', kept: 'All my suggestions kept', sent: 'Sent', note: 'note', none: 'no answer', diff: 'Changed from your suggestions', same: 'All suggestions kept', done: 'Done' },
     he: { changed: 'שינית {n} מההצעות שלי', kept: 'כל ההצעות שלי נשארו', sent: 'נשלח', note: 'הערה', none: 'בלי תשובה', diff: 'שונה מההצעות שלך', same: 'כל ההצעות נשארו', done: 'נגמר' }
@@ -236,7 +236,7 @@
   function sheetUrl() {
     const s = SELF && SELF.src ? SELF : $('script[src]').filter(x => SCRIPT.test(x.src))[0], own = ownSheet();
     const he = !!D.querySelector('.k[dir=rtl]') || !!(own && /\.he\./.test(own.href));
-    if (s) return s.src.replace(/\/kit(\.min)?\.js(\?.*)?$/, he ? '/kit.he.min.css' : '/kit.min.css');
+    if (s) return s.src.replace(/\/[^\/?#]*([?#].*)?$/, he ? '/kit.he.min.css' : '/kit.min.css');
     return own ? own.href : '';
   }
   function guard() {

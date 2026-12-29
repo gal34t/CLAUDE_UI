@@ -130,6 +130,13 @@ with sync_playwright() as p:
                 live = pg.evaluate("[...document.querySelectorAll('[data-out]')].map(e => e.textContent.trim())")
                 for i, (x, y) in enumerate(zip(authored, live)):
                     if x != y: issues.append(f'data-out #{i + 1} is written as "{x}" but computes to "{y}": write the computed value')
+                drawn = pg.evaluate("[...document.querySelectorAll('svg.k-draw')].map(s => [s.id || '?', s.viewBox.baseVal.width, s.viewBox.baseVal.height, /^This drawing failed/.test(s.textContent) ? s.textContent : ''])")
+                for tag, (name, dw, dh, failed) in zip(re.findall(r'<svg\b[^>]*\bk-draw\b[^>]*>', frag), drawn):
+                    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', tag)
+                    if failed: issues.append(f'drawing #{name}: {failed}')
+                    elif not m: issues.append(f'drawing #{name} holds no place while the widget streams: write viewBox="0 0 {dw:g} {dh:g}" on it')
+                    elif dw == 560 and abs(float(m.group(2)) * dw / float(m.group(1)) - dh) > 10:
+                        issues.append(f'drawing #{name} holds a place of {m.group(1)} by {m.group(2)} but is drawn {dw:g} by {dh:g}: write viewBox="0 0 {dw:g} {dh:g}"')
                 if a.act:
                     acted = pg.evaluate(pathlib.Path(a.act).read_text())
                     pg.wait_for_timeout(200)

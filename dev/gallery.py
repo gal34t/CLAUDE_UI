@@ -19,12 +19,15 @@ shell_src = (REPO / 'dev' / 'shell.css').read_text()
 shell = re.sub(r'/\*.*?\*/', '', shell_src, flags=re.S).strip()
 TITLES = {'01-stats': 'Stats and bars', '02-compare': 'Two options, side by side', '03-calculator': 'Linked controls', '04-steps': 'Timeline, checklist, steps',
           '05-figure': 'A stepped explainer', '06-form': 'A round of questions', '07-data': 'Data blocks', '08-more': 'More blocks',
-          '09-figure': 'A drawing with captions', '10-hebrew': 'Right to left', '11-options': 'Options with a pick'}
+          '09-figure': 'A drawing with captions', '10-hebrew': 'Right to left', '11-options': 'Options with a pick',
+          '12-drawing': 'A hand-made drawing that sliders move', '13-plot': 'A graph from a spec', '14-vectors': 'A diagram from a spec',
+          '15-drawing-with-the-layer': 'The hand-made drawing again, from a spec', '16-hebrew-plot': 'A graph, right to left'}
 ICONS = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css">'
 HEEBO = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap">'
 META = ('<meta name="claude:search" content="A gallery of the CLAUDE_UI kit: stackable blocks for the widgets Claude draws inside chat answers. '
-        'Eleven sample widgets, each in its own frame, with a light and dark switch: stat tiles, comparisons, a calculator with linked sliders, '
-        'timelines, forms, data blocks and a Hebrew right-to-left example. A component library showcase, like a style guide page.">')
+        'Sample widgets, each in its own frame, with a light and dark switch: stat tiles, comparisons, a calculator with linked sliders, '
+        'timelines, forms, data blocks, graphs and diagrams drawn from a short spec, and Hebrew right-to-left examples. '
+        'A component library showcase, like a style guide page.">')
 KIT_LINK = r'<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/gal34t/CLAUDE_UI@[^"]+">'
 KIT_SCRIPT = r'<script src="https://cdn\.jsdelivr\.net/gh/gal34t/CLAUDE_UI@[^"]+"></script>'
 
@@ -49,7 +52,7 @@ def frame(name):
     if SITE:
         he = HEEBO + '\n' if 'kit.he' in frag else ''
         frag = re.sub(KIT_LINK, '', frag)
-        frag = re.sub(KIT_SCRIPT, '<script src="../kit.js"></script>', frag)
+        frag = re.sub(KIT_SCRIPT, lambda m: '<script src="../kit.js"></script>' + ('<script src="../kit.draw.js"></script>' if 'kit.full' in m.group(0) else ''), frag)
         (SITE / 'w' / f'{name}.html').write_text(inner(name, frag, rtl, he + '<link rel="stylesheet" href="../shell.css">\n<link rel="stylesheet" href="../kit.css">'))
         src = f'src="w/{name}.html"'
     else:
@@ -58,7 +61,7 @@ def frame(name):
 
 if SITE:
     (SITE / 'w').mkdir(parents=True, exist_ok=True)
-    for f in ('kit.css', 'kit.js'): (SITE / f).write_text((REPO / f).read_text())
+    for f in ('kit.css', 'kit.js', 'kit.draw.js'): (SITE / f).write_text((REPO / f).read_text())
     (SITE / 'shell.css').write_text(shell_src)
     a.out = str(SITE / 'index.html')
 

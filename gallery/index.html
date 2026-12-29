@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLAUDE_UI gallery</title>
-<meta name="claude:search" content="A gallery of the CLAUDE_UI kit: stackable blocks for the widgets Claude draws inside chat answers. Eleven sample widgets, each in its own frame, with a light and dark switch: stat tiles, comparisons, a calculator with linked sliders, timelines, forms, data blocks and a Hebrew right-to-left example. A component library showcase, like a style guide page.">
+<meta name="claude:search" content="A gallery of the CLAUDE_UI kit: stackable blocks for the widgets Claude draws inside chat answers. Sample widgets, each in its own frame, with a light and dark switch: stat tiles, comparisons, a calculator with linked sliders, timelines, forms, data blocks, graphs and diagrams drawn from a short spec, and Hebrew right-to-left examples. A component library showcase, like a style guide page.">
 <style>
 :root{
   --font-sans:"Inter",system-ui,sans-serif;--font-voice:Georgia,"Times New Roman",serif;--font-mono:ui-monospace,"DejaVu Sans Mono",monospace;
@@ -1327,11 +1327,11 @@ addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(d
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></section>
-<section><h2>12-drawing</h2><p class="file">gallery/12-drawing.html</p><iframe title="12-drawing" data-n="12-drawing" srcdoc="&lt;!DOCTYPE html&gt;
+<section><h2>A hand-made drawing that sliders move</h2><p class="file">gallery/12-drawing.html</p><iframe title="A hand-made drawing that sliders move" data-n="12-drawing" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;title&gt;12-drawing&lt;/title&gt;
+&lt;title&gt;A hand-made drawing that sliders move&lt;/title&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
 &lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
@@ -1445,6 +1445,424 @@ return[g+&#x27;&lt;path class=&quot;nm&quot; d=&quot;M196 100A26 26 0 0 0 &#x27;
 &#x27;Plate tilted &#x27;+o.th+&#x27; degrees from facing the field. &#x27;+m+&#x27; of &#x27;+n+&#x27; field lines pass through it.&#x27;]};
 K.calc(s=&gt;{const c=Math.cos(s.th*Math.PI/180);return{flux:Math.round(s.e*s.a*c),pct:Math.round(c*100)}});
 K.draw((o,s)=&gt;{const d=fx(s),v=document.getElementById(&#x27;fx&#x27;);v.innerHTML=d[0];v.setAttribute(&#x27;aria-label&#x27;,d[1])});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A graph from a spec</h2><p class="file">gallery/13-plot.html</p><iframe title="A graph from a spec" data-n="13-plot" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A graph from a spec&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
+  --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
+  --radius:8px;
+  --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
+  --surface-0:#F0EEE6;--surface-1:#FAF9F5;--surface-2:#FFFFFF;--surface-3:#FFFFFF;
+  --bg-neutral:rgba(31,30,29,.06);
+  --border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.20);--border-stronger:rgba(11,11,11,.40);
+  --fill-accent:#257de0;--text-accent:#185FA5;--bg-accent:rgba(37,125,224,.12);--border-accent:rgba(37,125,224,.29);
+  --fill-danger:#dc3c3d;--text-danger:#A32D2D;--bg-danger:rgba(226,75,74,.12);--border-danger:rgba(226,75,74,.29);
+  --fill-success:#0aac23;--text-success:#3B6D11;--bg-success:rgba(99,153,34,.14);--border-success:rgba(99,153,34,.29);
+  --fill-warning:#fbb315;--text-warning:#854F0B;--bg-warning:rgba(250,199,117,.35);--border-warning:rgba(186,117,23,.29);
+  --fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);
+  --fill-primary:#191919;--on-primary:#ffffff;--on-accent:#ffffff;
+  --p:var(--text-primary);--s:#555;--t:var(--text-muted);--bg2:var(--surface-0);--b:var(--border-strong);
+}
+:root[data-mode=dark]{
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--text-disabled:rgba(255,255,255,.3);
+  --surface-0:#1F1E1D;--surface-1:#262624;--surface-2:#30302E;--surface-3:#30302E;
+  --bg-neutral:rgba(222,220,209,.08);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.20);--border-stronger:rgba(255,255,255,.40);
+  --fill-accent:#338ced;--text-accent:#85B7EB;--bg-accent:rgba(51,140,237,.16);--border-accent:rgba(51,140,237,.38);
+  --fill-danger:#eb6263;--text-danger:#F09595;--bg-danger:rgba(226,75,74,.18);--border-danger:rgba(226,75,74,.38);
+  --fill-success:#0aac23;--text-success:#97C459;--bg-success:rgba(99,153,34,.18);--border-success:rgba(99,153,34,.38);
+  --fill-warning:#fbb315;--text-warning:#EF9F27;--bg-warning:rgba(250,199,117,.14);--border-warning:rgba(239,159,39,.35);
+  --fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);
+  --fill-primary:#efefef;--on-primary:#191919;--on-accent:#ffffff;--s:#b0b0b0;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);font-size:16px;line-height:1.7}
+h1,h2,h3{font-weight:500;color:var(--text-primary);margin:0 0 .5rem}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+button{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--fill-ghost-hover)}
+button:active{transform:scale(.98)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:14px;height:36px;padding:0 10px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
+textarea{height:auto;padding:8px 10px;line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;height:18px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--border-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--surface-2);border:.5px solid var(--border-stronger);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+svg text.t{font:400 14px var(--font-sans);fill:var(--text-primary)}
+svg text.ts{font:400 12px var(--font-sans);fill:var(--text-secondary)}
+svg text.th{font:500 14px var(--font-sans);fill:var(--text-primary)}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+svg .leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+svg .node{cursor:pointer}
+svg .c-purple&gt;rect,svg .c-purple&gt;circle,svg .c-purple&gt;ellipse,svg rect.c-purple,svg circle.c-purple,svg ellipse.c-purple{fill:#EEEDFE;stroke:#534AB7}
+svg .c-teal&gt;rect,svg .c-teal&gt;circle,svg .c-teal&gt;ellipse,svg rect.c-teal,svg circle.c-teal,svg ellipse.c-teal{fill:#E1F5EE;stroke:#0F6E56}
+svg .c-coral&gt;rect,svg .c-coral&gt;circle,svg .c-coral&gt;ellipse,svg rect.c-coral,svg circle.c-coral,svg ellipse.c-coral{fill:#FAECE7;stroke:#993C1D}
+svg .c-pink&gt;rect,svg .c-pink&gt;circle,svg .c-pink&gt;ellipse,svg rect.c-pink,svg circle.c-pink,svg ellipse.c-pink{fill:#FBEAF0;stroke:#993556}
+svg .c-gray&gt;rect,svg .c-gray&gt;circle,svg .c-gray&gt;ellipse,svg rect.c-gray,svg circle.c-gray,svg ellipse.c-gray{fill:#EFEFEF;stroke:#5E5E5E}
+svg .c-blue&gt;rect,svg .c-blue&gt;circle,svg .c-blue&gt;ellipse,svg rect.c-blue,svg circle.c-blue,svg ellipse.c-blue{fill:#E6F1FB;stroke:#185FA5}
+svg .c-green&gt;rect,svg .c-green&gt;circle,svg .c-green&gt;ellipse,svg rect.c-green,svg circle.c-green,svg ellipse.c-green{fill:#EAF3DE;stroke:#3B6D11}
+svg .c-amber&gt;rect,svg .c-amber&gt;circle,svg .c-amber&gt;ellipse,svg rect.c-amber,svg circle.c-amber,svg ellipse.c-amber{fill:#FAEEDA;stroke:#854F0B}
+svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg circle.c-red,svg ellipse.c-red{fill:#FCEBEB;stroke:#A32D2D}
+:root[data-mode=dark] svg .c-purple&gt;rect,:root[data-mode=dark] svg .c-purple&gt;circle,:root[data-mode=dark] svg rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+:root[data-mode=dark] svg .c-teal&gt;rect,:root[data-mode=dark] svg .c-teal&gt;circle,:root[data-mode=dark] svg rect.c-teal{fill:#085041;stroke:#5DCAA5}
+:root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
+:root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
+:root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;13-plot&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css&quot;&gt;
+&lt;h2 class=&quot;sr-only&quot;&gt;A capacitor charging through a resistor toward 5 volts. With a time constant of 2 seconds it reaches 63 percent, 3.16 volts, after 2 seconds, and comes within 1 percent of full after 9.2 seconds.&lt;/h2&gt;
+&lt;div class=&quot;k&quot;&gt;
+  &lt;svg class=&quot;k-draw&quot; id=&quot;rc&quot; viewBox=&quot;0 0 560 336&quot;&gt;&lt;/svg&gt;
+  &lt;div class=&quot;k-grid&quot;&gt;
+    &lt;div class=&quot;k-card k-stat k-key&quot;&gt;&lt;span&gt;After one time constant&lt;/span&gt;&lt;b&gt;&lt;span data-out=&quot;v1&quot; data-d=&quot;2&quot;&gt;3.16&lt;/span&gt; V&lt;/b&gt;&lt;small&gt;63% of the way&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-card k-stat&quot;&gt;&lt;span&gt;Within 1% of full&lt;/span&gt;&lt;b&gt;&lt;span data-out=&quot;t99&quot; data-d=&quot;1&quot;&gt;9.2&lt;/span&gt; s&lt;/b&gt;&lt;small&gt;4.6 time constants&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;k-controls&quot;&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;tau&quot;&gt;Time constant&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;tau&quot; name=&quot;tau&quot; min=&quot;0.5&quot; max=&quot;3&quot; step=&quot;0.5&quot; value=&quot;2&quot;&gt;&lt;output&gt;&lt;span data-out=&quot;tau&quot; data-d=&quot;1&quot;&gt;2.0&lt;/span&gt; s&lt;/output&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;k-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;k-btn k-sm&quot; data-send=&quot;Why does a charging capacitor reach 63% after one time constant?&quot;&gt;Why 63%? ↗&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;k-btn k-sm&quot; data-send=&quot;Show the same capacitor discharging&quot;&gt;Discharging ↗&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+K.calc(s =&gt; ({v1: 5 * (1 - 1 / Math.E), t99: s.tau * Math.log(100)}));
+K.plot(&#x27;#rc&#x27;, o =&gt; ({x: [0, 14], y: [0, 5.5], xl: &#x27;time (s)&#x27;, yl: &#x27;voltage (V)&#x27;,
+  fn: [[t =&gt; 5 * (1 - Math.exp(-t / o.tau)), &#x27;v(t)&#x27;]],
+  hl: [[5, &#x27;supply, 5 V&#x27;]], vl: [[o.tau, &#x27;τ&#x27;]], pt: [[o.tau, o.v1, &#x27;63%&#x27;]]}));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A diagram from a spec</h2><p class="file">gallery/14-vectors.html</p><iframe title="A diagram from a spec" data-n="14-vectors" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A diagram from a spec&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
+  --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
+  --radius:8px;
+  --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
+  --surface-0:#F0EEE6;--surface-1:#FAF9F5;--surface-2:#FFFFFF;--surface-3:#FFFFFF;
+  --bg-neutral:rgba(31,30,29,.06);
+  --border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.20);--border-stronger:rgba(11,11,11,.40);
+  --fill-accent:#257de0;--text-accent:#185FA5;--bg-accent:rgba(37,125,224,.12);--border-accent:rgba(37,125,224,.29);
+  --fill-danger:#dc3c3d;--text-danger:#A32D2D;--bg-danger:rgba(226,75,74,.12);--border-danger:rgba(226,75,74,.29);
+  --fill-success:#0aac23;--text-success:#3B6D11;--bg-success:rgba(99,153,34,.14);--border-success:rgba(99,153,34,.29);
+  --fill-warning:#fbb315;--text-warning:#854F0B;--bg-warning:rgba(250,199,117,.35);--border-warning:rgba(186,117,23,.29);
+  --fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);
+  --fill-primary:#191919;--on-primary:#ffffff;--on-accent:#ffffff;
+  --p:var(--text-primary);--s:#555;--t:var(--text-muted);--bg2:var(--surface-0);--b:var(--border-strong);
+}
+:root[data-mode=dark]{
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--text-disabled:rgba(255,255,255,.3);
+  --surface-0:#1F1E1D;--surface-1:#262624;--surface-2:#30302E;--surface-3:#30302E;
+  --bg-neutral:rgba(222,220,209,.08);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.20);--border-stronger:rgba(255,255,255,.40);
+  --fill-accent:#338ced;--text-accent:#85B7EB;--bg-accent:rgba(51,140,237,.16);--border-accent:rgba(51,140,237,.38);
+  --fill-danger:#eb6263;--text-danger:#F09595;--bg-danger:rgba(226,75,74,.18);--border-danger:rgba(226,75,74,.38);
+  --fill-success:#0aac23;--text-success:#97C459;--bg-success:rgba(99,153,34,.18);--border-success:rgba(99,153,34,.38);
+  --fill-warning:#fbb315;--text-warning:#EF9F27;--bg-warning:rgba(250,199,117,.14);--border-warning:rgba(239,159,39,.35);
+  --fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);
+  --fill-primary:#efefef;--on-primary:#191919;--on-accent:#ffffff;--s:#b0b0b0;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);font-size:16px;line-height:1.7}
+h1,h2,h3{font-weight:500;color:var(--text-primary);margin:0 0 .5rem}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+button{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--fill-ghost-hover)}
+button:active{transform:scale(.98)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:14px;height:36px;padding:0 10px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
+textarea{height:auto;padding:8px 10px;line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;height:18px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--border-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--surface-2);border:.5px solid var(--border-stronger);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+svg text.t{font:400 14px var(--font-sans);fill:var(--text-primary)}
+svg text.ts{font:400 12px var(--font-sans);fill:var(--text-secondary)}
+svg text.th{font:500 14px var(--font-sans);fill:var(--text-primary)}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+svg .leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+svg .node{cursor:pointer}
+svg .c-purple&gt;rect,svg .c-purple&gt;circle,svg .c-purple&gt;ellipse,svg rect.c-purple,svg circle.c-purple,svg ellipse.c-purple{fill:#EEEDFE;stroke:#534AB7}
+svg .c-teal&gt;rect,svg .c-teal&gt;circle,svg .c-teal&gt;ellipse,svg rect.c-teal,svg circle.c-teal,svg ellipse.c-teal{fill:#E1F5EE;stroke:#0F6E56}
+svg .c-coral&gt;rect,svg .c-coral&gt;circle,svg .c-coral&gt;ellipse,svg rect.c-coral,svg circle.c-coral,svg ellipse.c-coral{fill:#FAECE7;stroke:#993C1D}
+svg .c-pink&gt;rect,svg .c-pink&gt;circle,svg .c-pink&gt;ellipse,svg rect.c-pink,svg circle.c-pink,svg ellipse.c-pink{fill:#FBEAF0;stroke:#993556}
+svg .c-gray&gt;rect,svg .c-gray&gt;circle,svg .c-gray&gt;ellipse,svg rect.c-gray,svg circle.c-gray,svg ellipse.c-gray{fill:#EFEFEF;stroke:#5E5E5E}
+svg .c-blue&gt;rect,svg .c-blue&gt;circle,svg .c-blue&gt;ellipse,svg rect.c-blue,svg circle.c-blue,svg ellipse.c-blue{fill:#E6F1FB;stroke:#185FA5}
+svg .c-green&gt;rect,svg .c-green&gt;circle,svg .c-green&gt;ellipse,svg rect.c-green,svg circle.c-green,svg ellipse.c-green{fill:#EAF3DE;stroke:#3B6D11}
+svg .c-amber&gt;rect,svg .c-amber&gt;circle,svg .c-amber&gt;ellipse,svg rect.c-amber,svg circle.c-amber,svg ellipse.c-amber{fill:#FAEEDA;stroke:#854F0B}
+svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg circle.c-red,svg ellipse.c-red{fill:#FCEBEB;stroke:#A32D2D}
+:root[data-mode=dark] svg .c-purple&gt;rect,:root[data-mode=dark] svg .c-purple&gt;circle,:root[data-mode=dark] svg rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+:root[data-mode=dark] svg .c-teal&gt;rect,:root[data-mode=dark] svg .c-teal&gt;circle,:root[data-mode=dark] svg rect.c-teal{fill:#085041;stroke:#5DCAA5}
+:root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
+:root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
+:root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;14-vectors&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css&quot;&gt;
+&lt;h2 class=&quot;sr-only&quot;&gt;The dot product as a shadow. Vector b, 3 long and 60 degrees from vector a, casts a shadow 1.5 long on a. The dot product is that shadow times the length of a: 6.41.&lt;/h2&gt;
+&lt;div class=&quot;k&quot;&gt;
+  &lt;svg class=&quot;k-draw&quot; id=&quot;pr&quot; viewBox=&quot;0 0 560 372&quot;&gt;&lt;/svg&gt;
+  &lt;div class=&quot;k-grid&quot;&gt;
+    &lt;div class=&quot;k-card k-stat k-key&quot;&gt;&lt;span&gt;a · b&lt;/span&gt;&lt;b data-out=&quot;dot&quot; data-d=&quot;2&quot;&gt;6.41&lt;/b&gt;&lt;small&gt;shadow times the length of a&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-card k-stat&quot;&gt;&lt;span&gt;Shadow of b on a&lt;/span&gt;&lt;b data-out=&quot;sh&quot; data-d=&quot;2&quot;&gt;1.50&lt;/b&gt;&lt;small&gt;&lt;span data-out=&quot;len&quot; data-d=&quot;1&quot;&gt;3.0&lt;/span&gt; × cos &lt;span data-out=&quot;th&quot;&gt;60&lt;/span&gt;°&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;k-controls&quot;&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;th&quot;&gt;Angle&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;th&quot; name=&quot;th&quot; min=&quot;0&quot; max=&quot;180&quot; step=&quot;5&quot; value=&quot;60&quot;&gt;&lt;output&gt;&lt;span data-out=&quot;th&quot;&gt;60&lt;/span&gt;°&lt;/output&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;len&quot;&gt;Length of b&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;len&quot; name=&quot;len&quot; min=&quot;1&quot; max=&quot;4&quot; step=&quot;0.5&quot; value=&quot;3&quot;&gt;&lt;output data-out=&quot;len&quot; data-d=&quot;1&quot;&gt;3.0&lt;/output&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;k-note&quot; data-show=&quot;th&gt;90&quot; hidden&gt;Past 90° the shadow falls behind the start of a, so the dot product turns negative.&lt;/p&gt;
+&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const a = [4, 1.5], A = Math.atan2(a[1], a[0]), deg = A * 180 / Math.PI, la = Math.hypot(a[0], a[1]);
+K.calc(s =&gt; ({sh: s.len * Math.cos(s.th * Math.PI / 180), dot: s.len * Math.cos(s.th * Math.PI / 180) * la}));
+K.geo(&#x27;#pr&#x27;, o =&gt; { const t = A + o.th * Math.PI / 180, b = [o.len * Math.cos(t), o.len * Math.sin(t)], p = [o.sh * a[0] / la, o.sh * a[1] / la];
+  return {x: [-4.3, 4.6], y: [-1.7, 4.4], axes: true,
+    seg: [[0, 0, p[0], p[1], &#x27;&#x27;, &#x27;teal bold&#x27;], [b[0], b[1], p[0], p[1], &#x27;&#x27;, &#x27;dash&#x27;]],
+    vec: [[0, 0, a[0], a[1], &#x27;a&#x27;], [0, 0, b[0], b[1], &#x27;b&#x27;, &#x27;acc&#x27;]],
+    ang: [[0, 0, deg, deg + o.th, &#x27;θ&#x27;]].concat(o.th % 180 ? [[p[0], p[1], deg + 90, deg + 180]] : [])}; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>The hand-made drawing again, from a spec</h2><p class="file">gallery/15-drawing-with-the-layer.html</p><iframe title="The hand-made drawing again, from a spec" data-n="15-drawing-with-the-layer" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;The hand-made drawing again, from a spec&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
+  --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
+  --radius:8px;
+  --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
+  --surface-0:#F0EEE6;--surface-1:#FAF9F5;--surface-2:#FFFFFF;--surface-3:#FFFFFF;
+  --bg-neutral:rgba(31,30,29,.06);
+  --border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.20);--border-stronger:rgba(11,11,11,.40);
+  --fill-accent:#257de0;--text-accent:#185FA5;--bg-accent:rgba(37,125,224,.12);--border-accent:rgba(37,125,224,.29);
+  --fill-danger:#dc3c3d;--text-danger:#A32D2D;--bg-danger:rgba(226,75,74,.12);--border-danger:rgba(226,75,74,.29);
+  --fill-success:#0aac23;--text-success:#3B6D11;--bg-success:rgba(99,153,34,.14);--border-success:rgba(99,153,34,.29);
+  --fill-warning:#fbb315;--text-warning:#854F0B;--bg-warning:rgba(250,199,117,.35);--border-warning:rgba(186,117,23,.29);
+  --fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);
+  --fill-primary:#191919;--on-primary:#ffffff;--on-accent:#ffffff;
+  --p:var(--text-primary);--s:#555;--t:var(--text-muted);--bg2:var(--surface-0);--b:var(--border-strong);
+}
+:root[data-mode=dark]{
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--text-disabled:rgba(255,255,255,.3);
+  --surface-0:#1F1E1D;--surface-1:#262624;--surface-2:#30302E;--surface-3:#30302E;
+  --bg-neutral:rgba(222,220,209,.08);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.20);--border-stronger:rgba(255,255,255,.40);
+  --fill-accent:#338ced;--text-accent:#85B7EB;--bg-accent:rgba(51,140,237,.16);--border-accent:rgba(51,140,237,.38);
+  --fill-danger:#eb6263;--text-danger:#F09595;--bg-danger:rgba(226,75,74,.18);--border-danger:rgba(226,75,74,.38);
+  --fill-success:#0aac23;--text-success:#97C459;--bg-success:rgba(99,153,34,.18);--border-success:rgba(99,153,34,.38);
+  --fill-warning:#fbb315;--text-warning:#EF9F27;--bg-warning:rgba(250,199,117,.14);--border-warning:rgba(239,159,39,.35);
+  --fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);
+  --fill-primary:#efefef;--on-primary:#191919;--on-accent:#ffffff;--s:#b0b0b0;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);font-size:16px;line-height:1.7}
+h1,h2,h3{font-weight:500;color:var(--text-primary);margin:0 0 .5rem}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+button{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--fill-ghost-hover)}
+button:active{transform:scale(.98)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:14px;height:36px;padding:0 10px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
+textarea{height:auto;padding:8px 10px;line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;height:18px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--border-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--surface-2);border:.5px solid var(--border-stronger);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+svg text.t{font:400 14px var(--font-sans);fill:var(--text-primary)}
+svg text.ts{font:400 12px var(--font-sans);fill:var(--text-secondary)}
+svg text.th{font:500 14px var(--font-sans);fill:var(--text-primary)}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+svg .leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+svg .node{cursor:pointer}
+svg .c-purple&gt;rect,svg .c-purple&gt;circle,svg .c-purple&gt;ellipse,svg rect.c-purple,svg circle.c-purple,svg ellipse.c-purple{fill:#EEEDFE;stroke:#534AB7}
+svg .c-teal&gt;rect,svg .c-teal&gt;circle,svg .c-teal&gt;ellipse,svg rect.c-teal,svg circle.c-teal,svg ellipse.c-teal{fill:#E1F5EE;stroke:#0F6E56}
+svg .c-coral&gt;rect,svg .c-coral&gt;circle,svg .c-coral&gt;ellipse,svg rect.c-coral,svg circle.c-coral,svg ellipse.c-coral{fill:#FAECE7;stroke:#993C1D}
+svg .c-pink&gt;rect,svg .c-pink&gt;circle,svg .c-pink&gt;ellipse,svg rect.c-pink,svg circle.c-pink,svg ellipse.c-pink{fill:#FBEAF0;stroke:#993556}
+svg .c-gray&gt;rect,svg .c-gray&gt;circle,svg .c-gray&gt;ellipse,svg rect.c-gray,svg circle.c-gray,svg ellipse.c-gray{fill:#EFEFEF;stroke:#5E5E5E}
+svg .c-blue&gt;rect,svg .c-blue&gt;circle,svg .c-blue&gt;ellipse,svg rect.c-blue,svg circle.c-blue,svg ellipse.c-blue{fill:#E6F1FB;stroke:#185FA5}
+svg .c-green&gt;rect,svg .c-green&gt;circle,svg .c-green&gt;ellipse,svg rect.c-green,svg circle.c-green,svg ellipse.c-green{fill:#EAF3DE;stroke:#3B6D11}
+svg .c-amber&gt;rect,svg .c-amber&gt;circle,svg .c-amber&gt;ellipse,svg rect.c-amber,svg circle.c-amber,svg ellipse.c-amber{fill:#FAEEDA;stroke:#854F0B}
+svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg circle.c-red,svg ellipse.c-red{fill:#FCEBEB;stroke:#A32D2D}
+:root[data-mode=dark] svg .c-purple&gt;rect,:root[data-mode=dark] svg .c-purple&gt;circle,:root[data-mode=dark] svg rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+:root[data-mode=dark] svg .c-teal&gt;rect,:root[data-mode=dark] svg .c-teal&gt;circle,:root[data-mode=dark] svg rect.c-teal{fill:#085041;stroke:#5DCAA5}
+:root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
+:root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
+:root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;15-drawing-with-the-layer&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css&quot;&gt;
+&lt;h2 class=&quot;sr-only&quot;&gt;Electric flux through a flat plate. Field lines run left to right, and the flux counts the lines that pass through the plate. At a 30 degree tilt, 300 N/C and 2 square metres it is 520 N·m²/C.&lt;/h2&gt;
+&lt;div class=&quot;k&quot;&gt;
+  &lt;figure class=&quot;k-fig&quot;&gt;
+    &lt;svg class=&quot;k-draw&quot; id=&quot;fx&quot; viewBox=&quot;0 0 560 324&quot;&gt;&lt;/svg&gt;
+  &lt;/figure&gt;
+  &lt;div class=&quot;k-card k-row k-between k-base&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+    &lt;div class=&quot;k-stack k-g1&quot;&gt;&lt;span class=&quot;k-sub&quot;&gt;Flux through the plate&lt;/span&gt;&lt;div class=&quot;k-hero&quot;&gt;&lt;span data-out=&quot;flux&quot;&gt;520&lt;/span&gt; &lt;small&gt;N·m²/C&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;span class=&quot;k-sub&quot;&gt;&lt;b data-out=&quot;pct&quot;&gt;87&lt;/b&gt;% of what it would get facing the field&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;k-note&quot; data-show=&quot;th=90&quot; hidden&gt;The plate lies along the field, so no line passes through it.&lt;/p&gt;
+  &lt;div class=&quot;k-controls&quot;&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;th&quot;&gt;Tilt&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;th&quot; name=&quot;th&quot; min=&quot;0&quot; max=&quot;90&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;&lt;output&gt;&lt;span data-out=&quot;th&quot;&gt;30&lt;/span&gt;°&lt;/output&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;e&quot;&gt;Field&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;e&quot; name=&quot;e&quot; min=&quot;100&quot; max=&quot;500&quot; step=&quot;50&quot; value=&quot;300&quot;&gt;&lt;output&gt;&lt;span data-out=&quot;e&quot;&gt;300&lt;/span&gt; N/C&lt;/output&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;a&quot;&gt;Area&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;a&quot; name=&quot;a&quot; min=&quot;0.5&quot; max=&quot;2.5&quot; step=&quot;0.5&quot; value=&quot;2&quot;&gt;&lt;output&gt;&lt;span data-out=&quot;a&quot; data-d=&quot;1&quot;&gt;2.0&lt;/span&gt; m²&lt;/output&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;ol class=&quot;k-caps&quot;&gt;
+    &lt;li&gt;&lt;div&gt;&lt;b&gt;Field lines&lt;/b&gt;&lt;small&gt;Closer together means a stronger field. The colored ones pass through the plate.&lt;/small&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;div&gt;&lt;b&gt;The plate, seen edge-on&lt;/b&gt;&lt;small&gt;A longer line stands for a bigger area.&lt;/small&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;div&gt;&lt;b&gt;The normal&lt;/b&gt;&lt;small&gt;The tilt is the angle between it and the field.&lt;/small&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+K.calc(s =&gt; { const c = Math.cos(s.th * Math.PI / 180); return {flux: Math.round(s.e * s.a * c), pct: Math.round(c * 100)}; });
+K.geo(&#x27;#fx&#x27;, (o, s) =&gt; { const r = s.th * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), h = s.a / 2, d = 100 / s.e, m = Math.floor(4 / d) - 1 | 1, v = [];
+  for (let i = 0; i &lt; m; i++) { const y = (i - (m - 1) / 2) * d; v.push([-3.8, y, 3.8, y, &#x27;&#x27;, Math.abs(y) &lt; h * c - .02 ? &#x27;acc&#x27; : &#x27;mut thin&#x27;]); }
+  return {x: [-4, 4], y: [-2.2, 2.2], vec: v.concat([[0, 0, 1.3 * c, 1.3 * n]]), seg: [[h * n, -h * c, -h * n, h * c, &#x27;&#x27;, &#x27;pri bold&#x27;]],
+    ang: [[0, 0, 0, s.th]], pins: [[-3.5, (m - 1) / 2 * d], [-(h + .4) * n, (h + .4) * c], [1.7 * c, 1.7 * n]],
+    label: &#x27;Plate tilted &#x27; + s.th + &#x27; degrees from facing the field.&#x27;}; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A graph, right to left</h2><p class="file">gallery/16-hebrew-plot.html</p><iframe title="A graph, right to left" data-n="16-hebrew-plot" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;he&quot; data-mode=&quot;light&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A graph, right to left&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
+  --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
+  --radius:8px;
+  --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
+  --surface-0:#F0EEE6;--surface-1:#FAF9F5;--surface-2:#FFFFFF;--surface-3:#FFFFFF;
+  --bg-neutral:rgba(31,30,29,.06);
+  --border:rgba(11,11,11,.10);--border-strong:rgba(11,11,11,.20);--border-stronger:rgba(11,11,11,.40);
+  --fill-accent:#257de0;--text-accent:#185FA5;--bg-accent:rgba(37,125,224,.12);--border-accent:rgba(37,125,224,.29);
+  --fill-danger:#dc3c3d;--text-danger:#A32D2D;--bg-danger:rgba(226,75,74,.12);--border-danger:rgba(226,75,74,.29);
+  --fill-success:#0aac23;--text-success:#3B6D11;--bg-success:rgba(99,153,34,.14);--border-success:rgba(99,153,34,.29);
+  --fill-warning:#fbb315;--text-warning:#854F0B;--bg-warning:rgba(250,199,117,.35);--border-warning:rgba(186,117,23,.29);
+  --fill-ghost-hover:rgba(11,11,11,.05);--fill-ghost-selected:rgba(11,11,11,.10);
+  --fill-primary:#191919;--on-primary:#ffffff;--on-accent:#ffffff;
+  --p:var(--text-primary);--s:#555;--t:var(--text-muted);--bg2:var(--surface-0);--b:var(--border-strong);
+}
+:root[data-mode=dark]{
+  --text-primary:#efefef;--text-secondary:#9c9c9c;--text-muted:#878787;--text-disabled:rgba(255,255,255,.3);
+  --surface-0:#1F1E1D;--surface-1:#262624;--surface-2:#30302E;--surface-3:#30302E;
+  --bg-neutral:rgba(222,220,209,.08);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.20);--border-stronger:rgba(255,255,255,.40);
+  --fill-accent:#338ced;--text-accent:#85B7EB;--bg-accent:rgba(51,140,237,.16);--border-accent:rgba(51,140,237,.38);
+  --fill-danger:#eb6263;--text-danger:#F09595;--bg-danger:rgba(226,75,74,.18);--border-danger:rgba(226,75,74,.38);
+  --fill-success:#0aac23;--text-success:#97C459;--bg-success:rgba(99,153,34,.18);--border-success:rgba(99,153,34,.38);
+  --fill-warning:#fbb315;--text-warning:#EF9F27;--bg-warning:rgba(250,199,117,.14);--border-warning:rgba(239,159,39,.35);
+  --fill-ghost-hover:rgba(255,255,255,.075);--fill-ghost-selected:rgba(255,255,255,.15);
+  --fill-primary:#efefef;--on-primary:#191919;--on-accent:#ffffff;--s:#b0b0b0;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);font-size:16px;line-height:1.7}
+h1,h2,h3{font-weight:500;color:var(--text-primary);margin:0 0 .5rem}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+button{font:inherit;font-size:14px;height:36px;padding:0 14px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--fill-ghost-hover)}
+button:active{transform:scale(.98)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:14px;height:36px;padding:0 10px;border-radius:var(--radius);border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
+textarea{height:auto;padding:8px 10px;line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;height:18px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--border-strong)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--surface-2);border:.5px solid var(--border-stronger);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+svg text.t{font:400 14px var(--font-sans);fill:var(--text-primary)}
+svg text.ts{font:400 12px var(--font-sans);fill:var(--text-secondary)}
+svg text.th{font:500 14px var(--font-sans);fill:var(--text-primary)}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+svg .leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+svg .node{cursor:pointer}
+svg .c-purple&gt;rect,svg .c-purple&gt;circle,svg .c-purple&gt;ellipse,svg rect.c-purple,svg circle.c-purple,svg ellipse.c-purple{fill:#EEEDFE;stroke:#534AB7}
+svg .c-teal&gt;rect,svg .c-teal&gt;circle,svg .c-teal&gt;ellipse,svg rect.c-teal,svg circle.c-teal,svg ellipse.c-teal{fill:#E1F5EE;stroke:#0F6E56}
+svg .c-coral&gt;rect,svg .c-coral&gt;circle,svg .c-coral&gt;ellipse,svg rect.c-coral,svg circle.c-coral,svg ellipse.c-coral{fill:#FAECE7;stroke:#993C1D}
+svg .c-pink&gt;rect,svg .c-pink&gt;circle,svg .c-pink&gt;ellipse,svg rect.c-pink,svg circle.c-pink,svg ellipse.c-pink{fill:#FBEAF0;stroke:#993556}
+svg .c-gray&gt;rect,svg .c-gray&gt;circle,svg .c-gray&gt;ellipse,svg rect.c-gray,svg circle.c-gray,svg ellipse.c-gray{fill:#EFEFEF;stroke:#5E5E5E}
+svg .c-blue&gt;rect,svg .c-blue&gt;circle,svg .c-blue&gt;ellipse,svg rect.c-blue,svg circle.c-blue,svg ellipse.c-blue{fill:#E6F1FB;stroke:#185FA5}
+svg .c-green&gt;rect,svg .c-green&gt;circle,svg .c-green&gt;ellipse,svg rect.c-green,svg circle.c-green,svg ellipse.c-green{fill:#EAF3DE;stroke:#3B6D11}
+svg .c-amber&gt;rect,svg .c-amber&gt;circle,svg .c-amber&gt;ellipse,svg rect.c-amber,svg circle.c-amber,svg ellipse.c-amber{fill:#FAEEDA;stroke:#854F0B}
+svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg circle.c-red,svg ellipse.c-red{fill:#FCEBEB;stroke:#A32D2D}
+:root[data-mode=dark] svg .c-purple&gt;rect,:root[data-mode=dark] svg .c-purple&gt;circle,:root[data-mode=dark] svg rect.c-purple{fill:#3C3489;stroke:#AFA9EC}
+:root[data-mode=dark] svg .c-teal&gt;rect,:root[data-mode=dark] svg .c-teal&gt;circle,:root[data-mode=dark] svg rect.c-teal{fill:#085041;stroke:#5DCAA5}
+:root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
+:root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
+:root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;16-hebrew-plot&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.he.min.css&quot;&gt;
+&lt;h2 class=&quot;sr-only&quot;&gt;קבל נטען דרך נגד עד 5 וולט. כשקבוע הזמן הוא 2 שניות, הוא מגיע ל-63% מהמתח, 3.16 וולט, אחרי 2 שניות, ול-99% אחרי 9.2 שניות.&lt;/h2&gt;
+&lt;div class=&quot;k&quot; dir=&quot;rtl&quot;&gt;
+  &lt;svg class=&quot;k-draw&quot; id=&quot;rch&quot; viewBox=&quot;0 0 560 336&quot;&gt;&lt;/svg&gt;
+  &lt;div class=&quot;k-grid&quot;&gt;
+    &lt;div class=&quot;k-card k-stat k-key&quot;&gt;&lt;span&gt;אחרי קבוע זמן אחד&lt;/span&gt;&lt;b&gt;&lt;bdi dir=&quot;ltr&quot;&gt;&lt;span data-out=&quot;v1&quot; data-d=&quot;2&quot;&gt;3.16&lt;/span&gt; V&lt;/bdi&gt;&lt;/b&gt;&lt;small&gt;63% מהדרך&lt;/small&gt;&lt;/div&gt;
+    &lt;div class=&quot;k-card k-stat&quot;&gt;&lt;span&gt;99% מהמתח המלא&lt;/span&gt;&lt;b&gt;&lt;bdi dir=&quot;ltr&quot;&gt;&lt;span data-out=&quot;t99&quot; data-d=&quot;1&quot;&gt;9.2&lt;/span&gt; s&lt;/bdi&gt;&lt;/b&gt;&lt;small&gt;אחרי 4.6 קבועי זמן&lt;/small&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;k-controls&quot;&gt;
+    &lt;div class=&quot;k-field&quot;&gt;&lt;label for=&quot;htau&quot;&gt;קבוע הזמן&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;htau&quot; name=&quot;tau&quot; min=&quot;0.5&quot; max=&quot;3&quot; step=&quot;0.5&quot; value=&quot;2&quot;&gt;&lt;output dir=&quot;ltr&quot;&gt;&lt;span data-out=&quot;tau&quot; data-d=&quot;1&quot;&gt;2.0&lt;/span&gt; s&lt;/output&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+K.calc(s =&gt; ({v1: 5 * (1 - 1 / Math.E), t99: s.tau * Math.log(100)}));
+K.plot(&#x27;#rch&#x27;, o =&gt; ({x: [0, 14], y: [0, 5.5], xl: &#x27;זמן (שניות)&#x27;, yl: &#x27;מתח (V)&#x27;,
+  fn: [t =&gt; 5 * (1 - Math.exp(-t / o.tau)), &#x27;מתח הקבל&#x27;],
+  hl: [5, &#x27;מתח המקור, 5 V&#x27;], vl: [o.tau, &#x27;τ&#x27;], pt: [o.tau, o.v1, &#x27;63%&#x27;]}));
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;

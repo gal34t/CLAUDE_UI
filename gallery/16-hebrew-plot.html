@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.he.min.css">
+<h2 class="sr-only">קבל נטען דרך נגד עד 5 וולט. כשקבוע הזמן הוא 2 שניות, הוא מגיע ל-63% מהמתח, 3.16 וולט, אחרי 2 שניות, ול-99% אחרי 9.2 שניות.</h2>
+<div class="k" dir="rtl">
+  <svg class="k-draw" id="rch" viewBox="0 0 560 336"></svg>
+  <div class="k-grid">
+    <div class="k-card k-stat k-key"><span>אחרי קבוע זמן אחד</span><b><bdi dir="ltr"><span data-out="v1" data-d="2">3.16</span> V</bdi></b><small>63% מהדרך</small></div>
+    <div class="k-card k-stat"><span>99% מהמתח המלא</span><b><bdi dir="ltr"><span data-out="t99" data-d="1">9.2</span> s</bdi></b><small>אחרי 4.6 קבועי זמן</small></div>
+  </div>
+  <div class="k-controls">
+    <div class="k-field"><label for="htau">קבוע הזמן</label><input type="range" id="htau" name="tau" min="0.5" max="3" step="0.5" value="2"><output dir="ltr"><span data-out="tau" data-d="1">2.0</span> s</output></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script>
+K.calc(s => ({v1: 5 * (1 - 1 / Math.E), t99: s.tau * Math.log(100)}));
+K.plot('#rch', o => ({x: [0, 14], y: [0, 5.5], xl: 'זמן (שניות)', yl: 'מתח (V)',
+  fn: [t => 5 * (1 - Math.exp(-t / o.tau)), 'מתח הקבל'],
+  hl: [5, 'מתח המקור, 5 V'], vl: [o.tau, 'τ'], pt: [o.tau, o.v1, '63%']}));
+</script>

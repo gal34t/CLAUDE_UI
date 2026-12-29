@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<h2 class="sr-only">The dot product as a shadow. Vector b, 3 long and 60 degrees from vector a, casts a shadow 1.5 long on a. The dot product is that shadow times the length of a: 6.41.</h2>
+<div class="k">
+  <svg class="k-draw" id="pr" viewBox="0 0 560 372"></svg>
+  <div class="k-grid">
+    <div class="k-card k-stat k-key"><span>a · b</span><b data-out="dot" data-d="2">6.41</b><small>shadow times the length of a</small></div>
+    <div class="k-card k-stat"><span>Shadow of b on a</span><b data-out="sh" data-d="2">1.50</b><small><span data-out="len" data-d="1">3.0</span> × cos <span data-out="th">60</span>°</small></div>
+  </div>
+  <div class="k-controls">
+    <div class="k-field"><label for="th">Angle</label><input type="range" id="th" name="th" min="0" max="180" step="5" value="60"><output><span data-out="th">60</span>°</output></div>
+    <div class="k-field"><label for="len">Length of b</label><input type="range" id="len" name="len" min="1" max="4" step="0.5" value="3"><output data-out="len" data-d="1">3.0</output></div>
+  </div>
+  <p class="k-note" data-show="th>90" hidden>Past 90° the shadow falls behind the start of a, so the dot product turns negative.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script>
+const a = [4, 1.5], A = Math.atan2(a[1], a[0]), deg = A * 180 / Math.PI, la = Math.hypot(a[0], a[1]);
+K.calc(s => ({sh: s.len * Math.cos(s.th * Math.PI / 180), dot: s.len * Math.cos(s.th * Math.PI / 180) * la}));
+K.geo('#pr', o => { const t = A + o.th * Math.PI / 180, b = [o.len * Math.cos(t), o.len * Math.sin(t)], p = [o.sh * a[0] / la, o.sh * a[1] / la];
+  return {x: [-4.3, 4.6], y: [-1.7, 4.4], axes: true,
+    seg: [[0, 0, p[0], p[1], '', 'teal bold'], [b[0], b[1], p[0], p[1], '', 'dash']],
+    vec: [[0, 0, a[0], a[1], 'a'], [0, 0, b[0], b[1], 'b', 'acc']],
+    ang: [[0, 0, deg, deg + o.th, 'θ']].concat(o.th % 180 ? [[p[0], p[1], deg + 90, deg + 180]] : [])}; });
+</script>

@@ -1,6 +1,6 @@
 # CLAUDE_UI
 
-A small kit of stackable blocks for the widgets Claude draws inside a chat answer. One stylesheet and one script, loaded from a CDN, so a widget is a few lines of markup: no CSS of its own, and usually no script either.
+A small kit of stackable blocks for the widgets Claude draws inside a chat answer. One stylesheet and one script, loaded from a CDN, so a widget is a few lines of markup: no CSS of its own, and usually no script either. A drawing layer turns a short description into a graph or a diagram, so a drawing is a few lines too.
 
 It is unofficial: not made or endorsed by Anthropic. It only uses the color and type tokens the Claude app already gives every widget, so a widget built with it follows the app's light and dark modes and looks like part of the page.
 
@@ -17,9 +17,11 @@ It is unofficial: not made or endorsed by Anthropic. It only uses the color and 
 
 | File | Size, gzipped | For |
 |---|---|---|
-| `kit.min.css` | 4.5 KB | every widget |
-| `kit.he.min.css` | 4.6 KB | Hebrew widgets: the same file with the Heebo font in front |
+| `kit.min.css` | 5.2 KB | every widget |
+| `kit.he.min.css` | 5.3 KB | Hebrew widgets: the same file with the Heebo font in front |
 | `kit.min.js` | 4.4 KB | every widget: it wires controls, forms, pagers and sortable tables, and it guards the stylesheet (see below) |
+| `kit.full.min.js` | 11.1 KB | a widget with a drawing: `kit.min.js` and the drawing layer in one file, loaded in its place |
+| `kit.draw.min.js` | 7.0 KB | the drawing layer alone, for a page that already loads `kit.min.js` |
 
 ## How it stacks
 
@@ -159,7 +161,7 @@ A rule is `key`, `!key`, `key=a|b`, `key!=a`, `key>5`, `key<=5`, or several join
 | `data-timer="600"` | a countdown in seconds, started and reset by the button |
 | `data-submit` | sends a `k-form` |
 
-**A widget's own parts.** `K.draw(fn)` is the hook for anything the kit does not draw itself, such as a hand-made SVG: `fn(values, state)` runs once when it is registered and again after every change, after the kit has painted. Compute in `K.calc`, draw in `K.draw`:
+**A widget's own parts.** Graphs and diagrams have their own layer: see [Drawings](#drawings). `K.draw(fn)` is the hook for anything else the kit does not draw itself, such as a hand-made SVG: `fn(values, state)` runs once when it is registered and again after every change, after the kit has painted. Compute in `K.calc`, draw in `K.draw`:
 
 ```html
 <script>
@@ -173,6 +175,78 @@ K.draw(o => document.getElementById('plate').setAttribute('transform', 'rotate('
 **The stylesheet guard.** An app that shows a finished widget in one go inserts the markup and then runs the scripts. The stylesheet and the script are then fetched together, and the script can run first. So the script checks that the kit's styles are in. If they are not, it waits a quarter of a second and then adds the stylesheet that sits next to it (`kit.min.css`, or `kit.he.min.css` under `dir="rtl"`). It adds it at once when the widget's own link is missing or fails. `K.css` says how it went: `ok` (the styles were there before the script), `late` (the widget's own link arrived after it), `added` (the kit's copy did the job) or `failed`. `K.env()` returns that as one line, with the load times, the app, the width and the mode. `data-env` on a `k-form` appends that line to the message the form sends.
 
 This is why the script line belongs in every widget, also in one where nothing reacts.
+
+## Drawings
+
+`kit.full.min.js` adds two calls that fill an empty `<svg class="k-draw">` from a short spec, so nobody places coordinates by hand. The `viewBox` in the markup only reserves the space while the widget streams.
+
+```html
+<svg class="k-draw" id="rc" viewBox="0 0 560 336"></svg>
+…
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script>
+K.plot('#rc', o => ({x: [0, 14], y: [0, 5.5], xl: 'time (s)', yl: 'voltage (V)',
+  fn: [t => 5 * (1 - Math.exp(-t / o.tau)), 'v(t)'],
+  hl: [5, 'supply, 5 V'], vl: [o.tau, 'τ'], pt: [o.tau, 3.16, '63%']}));
+</script>
+```
+
+A spec is an object, or a function `(values, state) => object`: then the drawing follows the widget's controls, like everything else that reads `K.calc`.
+
+**`K.plot(target, spec)`** draws a graph: axes with round ticks, curves, measured points, areas and reference lines.
+
+| Entry | Shape | Draws |
+|---|---|---|
+| `x` | `[from, to]` | the horizontal range |
+| `y` | `[from, to]` | the vertical range. Left out, it is found from the values: from zero when they are near it, around them when they are not. Give it when a control moves the curve, so the scale stays put |
+| `xl`, `yl` | text | the axis titles |
+| `xlog`, `ylog` | `true` | a logarithmic axis, with a tick per decade (10, 100, 1k) |
+| `xf`, `yf` | `v => text` | your own tick labels |
+| `grid` | `'both'` | vertical grid lines too |
+| `h` | px | the height; left out, it follows the width |
+| `fn` | `[f, name, style]` | the curve y = f(x), with its name at its right end |
+| `data` | `[[[x, y], …], name, style]` | measured points, joined. A `null` y breaks the line |
+| `area` | `[series number or f, from, to, style]` | the area under a curve |
+| `hl`, `vl` | `[value, label, style]` | a dashed line across the plot |
+| `pt` | `[x, y, label, style]` | a marked point |
+| `seg` | `[x1, y1, x2, y2, label, style]` | a straight piece |
+| `text` | `[x, y, string]` | a word at a place |
+
+**`K.geo(target, spec)`** draws a diagram with one scale both ways and y pointing up.
+
+| Entry | Shape | Draws |
+|---|---|---|
+| `x`, `y` | `[from, to]` | the window. Left out, it is fitted to the content |
+| `axes` | `true` or `['x', 'y']` | axes with ticks, and their names |
+| `grid` | `true` | a grid |
+| `h` | px | the most height it may take |
+| `vec` | `[x1, y1, x2, y2, label, style]` | an arrow |
+| `seg` | `[x1, y1, x2, y2, label, style]` | a straight piece |
+| `pt` | `[x, y, label, style]` | a point |
+| `ang` | `[x, y, from, to, label, radius]` | an angle mark, in degrees. Exactly 90 apart draws a square corner |
+| `fn` | `[f, name, style]` | the curve y = f(x), cut at the window |
+| `curve` | `[t => [x, y], from, to, label, style]` | the path of a moving point: an arc, an orbit, a throw |
+| `poly`, `path` | `[[[x, y], …], style]` | a closed shape, an open line |
+| `circle` | `[x, y, r, style]` | a circle |
+| `field` | `[(x, y) => [u, v], step, style]` | arrows on a grid, longer where the field is stronger. One per drawing |
+| `pins` | `[x, y]` | numbered markers; the words go under the drawing in `k-caps` |
+| `text` | `[x, y, string]` | a word at a place |
+
+Every entry takes one item or a list of items: `fn: [f, 'name']` and `fn: [[f, 'name'], [g, 'other']]` both work.
+
+**A style** is a few words in one string: a color (`acc` the accent, `pri` the text color, `mut` stepped back, `ok`, `warn`, `bad`, `s1` to `s8` the chart colors, or a hue such as `teal`), a line (`dash`, `dot`, `long`, `thin`, `bold`), and `fill` for a shape. Left out, curves take the chart colors in order and everything else is neutral.
+
+What the layer takes care of:
+
+- **Size.** The drawing is made at one unit per pixel for the width it gets (up to 560), on a phone and on a desktop, and again when that width changes. Text is the app's own 12 and 14 px, never scaled.
+- **Labels** go where no line crosses them and never on top of each other.
+- **Curves** are sampled where they bend: a narrow peak keeps its height, a root starts on the axis, a pole runs off the edge on both sides and is not joined across, and a step is drawn as separate levels.
+- **Light and dark.** Colors are tokens and the app's chart palette, each with its dark value.
+- **Hebrew.** A label with Hebrew letters is laid out right to left, and a number keeps its unit after it (`5 V`). Axes stay left to right.
+- **A late stylesheet.** Shapes carry the plain look as attributes, so a drawing is thin lines, never black blobs, until the styles arrive.
+- **Failure.** A spec that throws leaves one line in the drawing's place saying so.
+
+`K.figure(name, render)` adds a kind of drawing of your own: `render(svg, spec, width, tools)` fills the svg, and `K[name](target, spec)` then sizes and redraws it like the built-in kinds. `tools` holds the layer's own helpers: `txt`, `cls`, `ticks`, `placer`, `label`, `head`, `trace`, `ink`.
 
 ## Rules a widget should keep
 
@@ -200,6 +274,10 @@ This is why the script line belongs in every widget, also in one where nothing r
 | `10-hebrew.html` | a right-to-left calculator and form |
 | `11-options.html` | option cards with a suggested pick and buttons that ask the chat |
 | `12-drawing.html` | a hand-made drawing that three sliders move, through `K.calc` and `K.draw` |
+| `13-plot.html` | a graph from `K.plot`: a curve, two reference lines and a point that follow a slider |
+| `14-vectors.html` | a diagram from `K.geo`: two vectors, the shadow of one on the other, an angle and a square corner |
+| `15-drawing-with-the-layer.html` | the drawing of file 12 again, from a spec: 2.8 KB where the hand-made one is 4.6 KB |
+| `16-hebrew-plot.html` | a graph in a right-to-left widget, with Hebrew labels |
 
 `gallery/index.html` shows them all on one page, each in its own frame, in light and dark.
 
@@ -209,26 +287,30 @@ This is why the script line belongs in every widget, also in one where nothing r
 cd dev && npm install              # fonts, icons and the minifier for the tools below
 python3 dev/preview.py gallery/03-calculator.html out/calc     # lint, then light and dark at 680 and 360 px on one sheet
 python3 dev/preview.py gallery/10-hebrew.html out/he --rtl
-python3 dev/test_kit.py            # runtime checks in a headless browser, and the loading checks of dev/test_load.py
-python3 dev/build.py               # kit.min.css, kit.he.min.css, kit.min.js
+python3 dev/states.py gallery/14-vectors.html out/v "th=0,len=4" "th=180,len=1"    # the same widget at several positions of its controls
+python3 dev/test_kit.py            # every check: the runtime, loading (dev/test_load.py) and drawings (dev/test_draw.py)
+python3 dev/build.py               # kit.min.css, kit.he.min.css, kit.min.js, kit.draw.min.js, kit.full.min.js
 python3 dev/gallery.py             # gallery/index.html
-python3 dev/release.py             # point the docs at the newest build
+python3 dev/release.py             # point the docs at the release line and record the release
 ```
 
-`dev/preview.py` works offline: it answers the CDN requests for the kit from this folder, and it flags unknown `k-` classes, unknown `data-` attributes and any `data-out` whose written value differs from the computed one. `dev/shell.css` approximates the app's widget host; the app has the last word.
+`dev/preview.py` works offline: it answers the CDN requests for the kit from this folder, and it flags unknown `k-` classes, unknown `data-` attributes, any `data-out` whose written value differs from the computed one, a drawing whose `viewBox` reserves a different height than the one it is drawn at, and a drawing that failed. `dev/shell.css` approximates the app's widget host; the app has the last word.
 
-**Releasing.** A widget loads the kit at one exact commit, so a release never changes under an old chat.
+**Releasing.** A widget loads the kit from a release line: a branch named after the first two numbers of the version, such as `kit-1.2`.
 
-1. Bump the version in `kit.css` and `kit.js`, run the tests, build.
-2. Commit. That commit's hash is the release, and its first seven characters are enough for the address.
-3. `python3 dev/release.py` points this README and the gallery at it. Commit that too.
+- A fix (1.2.1) moves that branch, so every widget on the line gets it by itself. jsDelivr keeps a branch for up to 12 hours, so that is how long a fix can take to arrive.
+- A release with new parts (1.3.0) opens a new line, `kit-1.3`. A widget written for the new parts then never meets an older copy of the kit. Older lines are moved along as well, for as long as the new release passes with their gallery widgets.
+- Every release also stays at its exact commit, which never changes: the table below.
 
-| Version | Address | Full commit |
-|---|---|---|
-| 1.1.0 | `@d7703bd` | `d7703bd33ee9256600079f69afdcb4663dbf634d` |
-| 1.0.0 | `@e337599` | `e33759961878b57664f92422c608d8c0fc7b2ced` |
+1. Bump the version in `kit.css`, `kit.js` and `kit.draw.js`, run the tests, build.
+2. Commit.
+3. `python3 dev/release.py` writes the line's address into this README and the gallery, and adds the release to the table. Commit that too.
+4. Push `main`, then move the line: `git push origin main:refs/heads/kit-1.2`.
 
-A git tag works as well and gives a shorter address (`@1.0.1`).
+| Version | Line | Exact | Full commit |
+|---|---|---|---|
+| 1.1.0 | | `@d7703bd` | `d7703bd33ee9256600079f69afdcb4663dbf634d` |
+| 1.0.0 | | `@e337599` | `e33759961878b57664f92422c608d8c0fc7b2ced` |
 
 ## Credits
 

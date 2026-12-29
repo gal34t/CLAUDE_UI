@@ -1,4 +1,4 @@
-/* CLAUDE_UI kit 1.1.0: stackable blocks for Claude's inline widgets.
+/* CLAUDE_UI kit 1.2.0: stackable blocks for Claude's inline widgets.
    Wrap a widget in <div class="k">. Blocks carry no outer margins: the container sets the gaps,
    so any block stacks inside any container. Colors come from the app's own tokens, so light and
    dark follow the app. Every selector sits under :where(.k), which keeps specificity low enough
@@ -270,3 +270,46 @@
 :where(.k) .k-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:.5px solid var(--k-line);font-size:13px;color:var(--text-secondary)}
 :where(.k) .k-sent{font-size:13px;color:var(--text-secondary);overflow-wrap:anywhere}
 :where(.k) .k-sent:empty{display:none}
+
+/* drawings: K.plot and K.geo (kit.draw.js) fill an empty <svg class="k-draw">. Series and chart-line colors
+   are the app's chart palette, which has its own dark values; everything else is a token. */
+:where(.k){--k-grid:#e7e7e7;--k-axis:#c2c2c2;--k-s1:#257de0;--k-s2:#f47230;--k-s3:#00b894;--k-s4:#f2a600;--k-s5:#ee7fac;--k-s6:#008a17;--k-s7:#6a4ce2;--k-s8:#ec4647}
+:root[data-mode=dark] :where(.k){--k-grid:#303030;--k-axis:#474747;--k-s1:#338ced;--k-s2:#e76624;--k-s3:#00a888;--k-s4:#d28e05;--k-s5:#e24d8b;--k-s6:#0aac23;--k-s7:#9887ef;--k-s8:#eb6263}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) :where(.k){--k-grid:#303030;--k-axis:#474747;--k-s1:#338ced;--k-s2:#e76624;--k-s3:#00a888;--k-s4:#d28e05;--k-s5:#e24d8b;--k-s6:#0aac23;--k-s7:#9887ef;--k-s8:#eb6263}}
+:where(.k) .k-draw{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;direction:ltr;overflow:visible;--d:var(--text-secondary)}
+:where(.k) .k-draw:empty{background:var(--k-soft);border-radius:var(--k-r)}
+:where(.k) .k-draw :where(path,circle,rect,ellipse,line,polygon,polyline){fill:none;stroke:var(--d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:where(.k) .k-draw :where(text){font-family:inherit;font-weight:400;font-size:12px;fill:var(--text-secondary);stroke:none}
+:where(.k) .k-draw :where(text.t,text.th){font-size:14px;fill:var(--text-primary)}
+:where(.k) .k-draw :where(text.th){font-weight:500}
+:where(.k) .k-draw text.d-ink{fill:var(--text-primary)}
+:where(.k[dir=rtl]) .k-draw text:is(.t,.ts,.th){font-family:Heebo,var(--font-sans)}
+:where(.k) .k-draw .d-grid{stroke:var(--k-grid);stroke-width:1}
+:where(.k) .k-draw .d-axis{stroke:var(--k-axis);stroke-width:1}
+:where(.k) .k-draw .d-fn{stroke-width:2}
+:where(.k) .k-draw .d-acc{--d:var(--k-fill)}
+:where(.k) .k-draw .d-pri{--d:var(--text-primary)}
+:where(.k) .k-draw .d-mut{--d:var(--border-strong)}
+:where(.k) .k-draw .d-ok{--d:var(--text-success)}
+:where(.k) .k-draw .d-warn{--d:var(--text-warning)}
+:where(.k) .k-draw .d-bad{--d:var(--text-danger)}
+:where(.k) .k-draw .d-s1{--d:var(--k-s1)}
+:where(.k) .k-draw .d-s2{--d:var(--k-s2)}
+:where(.k) .k-draw .d-s3{--d:var(--k-s3)}
+:where(.k) .k-draw .d-s4{--d:var(--k-s4)}
+:where(.k) .k-draw .d-s5{--d:var(--k-s5)}
+:where(.k) .k-draw .d-s6{--d:var(--k-s6)}
+:where(.k) .k-draw .d-s7{--d:var(--k-s7)}
+:where(.k) .k-draw .d-s8{--d:var(--k-s8)}
+:where(.k) .k-draw .d-dash{stroke-dasharray:4 3}
+:where(.k) .k-draw .d-dot{stroke-dasharray:1 4}
+:where(.k) .k-draw .d-long{stroke-dasharray:12 5}
+:where(.k) .k-draw .d-dd{stroke-dasharray:8 4 2 4}
+:where(.k) .k-draw .d-ref{stroke:var(--text-secondary);stroke-dasharray:6 4}
+:where(.k) .k-draw .d-thin{stroke-width:.75}
+:where(.k) .k-draw .d-bold{stroke-width:4}
+:where(.k) .k-draw .d-fill{fill:color-mix(in srgb,var(--d) 12%,transparent)}
+:where(.k) .k-draw .d-area{stroke:none;fill:color-mix(in srgb,var(--d) 12%,transparent)}
+:where(.k) .k-draw .d-pt{fill:var(--d);stroke:var(--surface-1);stroke-width:2}
+:where(.k) .k-draw .d-pin circle{fill:var(--k-fill);stroke:none}
+:where(.k) .k-draw .d-pin text{font-family:inherit;font-weight:500;font-size:11px;fill:var(--on-accent);text-anchor:middle;dominant-baseline:central}

@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.min.css">
+<h2 class="sr-only">Electric flux through a flat plate. Field lines run left to right, and the flux counts the lines that pass through the plate. At a 30 degree tilt, 300 N/C and 2 square metres it is 520 N·m²/C.</h2>
+<div class="k">
+  <figure class="k-fig">
+    <svg class="k-draw" id="fx" viewBox="0 0 560 324"></svg>
+  </figure>
+  <div class="k-card k-row k-between k-base" aria-live="polite" aria-atomic="true">
+    <div class="k-stack k-g1"><span class="k-sub">Flux through the plate</span><div class="k-hero"><span data-out="flux">520</span> <small>N·m²/C</small></div></div>
+    <span class="k-sub"><b data-out="pct">87</b>% of what it would get facing the field</span>
+  </div>
+  <p class="k-note" data-show="th=90" hidden>The plate lies along the field, so no line passes through it.</p>
+  <div class="k-controls">
+    <div class="k-field"><label for="th">Tilt</label><input type="range" id="th" name="th" min="0" max="90" step="5" value="30"><output><span data-out="th">30</span>°</output></div>
+    <div class="k-field"><label for="e">Field</label><input type="range" id="e" name="e" min="100" max="500" step="50" value="300"><output><span data-out="e">300</span> N/C</output></div>
+    <div class="k-field"><label for="a">Area</label><input type="range" id="a" name="a" min="0.5" max="2.5" step="0.5" value="2"><output><span data-out="a" data-d="1">2.0</span> m²</output></div>
+  </div>
+  <ol class="k-caps">
+    <li><div><b>Field lines</b><small>Closer together means a stronger field. The colored ones pass through the plate.</small></div></li>
+    <li><div><b>The plate, seen edge-on</b><small>A longer line stands for a bigger area.</small></div></li>
+    <li><div><b>The normal</b><small>The tilt is the angle between it and the field.</small></div></li>
+  </ol>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@d7703bd/kit.full.min.js"></script>
+<script>
+K.calc(s => { const c = Math.cos(s.th * Math.PI / 180); return {flux: Math.round(s.e * s.a * c), pct: Math.round(c * 100)}; });
+K.geo('#fx', (o, s) => { const r = s.th * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), h = s.a / 2, d = 100 / s.e, m = Math.floor(4 / d) - 1 | 1, v = [];
+  for (let i = 0; i < m; i++) { const y = (i - (m - 1) / 2) * d; v.push([-3.8, y, 3.8, y, '', Math.abs(y) < h * c - .02 ? 'acc' : 'mut thin']); }
+  return {x: [-4, 4], y: [-2.2, 2.2], vec: v.concat([[0, 0, 1.3 * c, 1.3 * n]]), seg: [[h * n, -h * c, -h * n, h * c, '', 'pri bold']],
+    ang: [[0, 0, 0, s.th]], pins: [[-3.5, (m - 1) / 2 * d], [-(h + .4) * n, (h + .4) * c], [1.7 * c, 1.7 * n]],
+    label: 'Plate tilted ' + s.th + ' degrees from facing the field.'}; });
+</script>

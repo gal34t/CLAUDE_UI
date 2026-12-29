@@ -14,7 +14,7 @@ CDN = re.compile(r'https://cdn\.jsdelivr\.net/gh/gal34t/CLAUDE_UI@([^/]+)/(.+)$'
 LINK = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@{ref}/{css}">'
 BODY = ('<div class="k"@DIR@><div class="k-field"><label for="a">A</label><input type="range" id="a" name="a" min="0" max="10" value="4">'
         '<output data-out="a">4</output></div><b id="d"></b>@FORM@</div>'
-        '<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@good/kit.min.js"></script>'
+        '<script src="https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@good/@JS@"></script>'
         "<script>window.__n=0;if(K.draw)K.draw(o=>{window.__n++;document.getElementById('d').textContent='a is '+o.a})</script>")
 FORM = ('<form class="k-form" data-title="Round 9 answers" data-env><fieldset class="k-q" data-k="Pick"><legend>Pick one</legend>'
         '<label class="k-opt"><input type="radio" name="q1" data-s checked><span><b>First</b></span></label></fieldset>'
@@ -62,8 +62,8 @@ async def page(b, html, css_delay=0, js_delay=0, rtl=False):
     pg._errs = errs
     return pg
 
-def widget(link='good', css='kit.min.css', rtl=False, form=False):
-    return (LINK.format(ref=link, css=css) if link else '') + BODY.replace('@DIR@', ' dir="rtl"' if rtl else '').replace('@FORM@', FORM if form else '')
+def widget(link='good', css='kit.min.css', rtl=False, form=False, js='kit.min.js'):
+    return (LINK.format(ref=link, css=css) if link else '') + BODY.replace('@DIR@', ' dir="rtl"' if rtl else '').replace('@FORM@', FORM if form else '').replace('@JS@', js)
 
 async def main():
     async with async_playwright() as p:
@@ -95,6 +95,15 @@ async def main():
         pg = await page(b, widget(link=None, rtl=True))
         await pg.wait_for_timeout(300)
         check('dropped, Hebrew: the kit adds the Hebrew build', (await pg.evaluate(STATE))['added'], ['good/kit.he.min.css'])
+
+        pg = await page(b, widget(link=None, js='kit.full.min.js'))
+        await pg.wait_for_timeout(300)
+        check('dropped, with the drawing layer in the script: the kit still finds its stylesheet', await pg.evaluate(STATE), {'css': 'added', 'grid': True, 'added': ['good/kit.min.css']})
+        pg = await page(b, widget(link='bad', rtl=True, js='kit.full.min.js'))
+        await pg.wait_for_timeout(600)
+        check('blocked, Hebrew, with the drawing layer: it adds the Hebrew build', await pg.evaluate(STATE), {'css': 'added', 'grid': True, 'added': ['good/kit.he.min.css']})
+        pg = await page(b, widget(js='kit.full.min.js'), js_delay=100)
+        check('report: the script is timed under either file name', bool(re.search(r'script \d+ ms\)', await pg.evaluate("K.env()"))), True)
 
         pg = await page(b, widget())
         check('draw: runs once when it is registered', await pg.evaluate("[window.__n, document.getElementById('d').textContent]"), [1, 'a is 4'])
