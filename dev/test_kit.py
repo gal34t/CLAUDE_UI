@@ -133,6 +133,20 @@ with sync_playwright() as p:
     pg.click('[data-go="1"]'); pg.wait_for_timeout(700)
     check('pager: next works right to left', pg.evaluate("document.querySelector('[data-page]').textContent"), '2 / 3')
 
+    pg = open_page(b, '12-drawing.html', width=361)
+    out = "[document.querySelector('[data-out=flux]').textContent, document.querySelector('[data-out=pct]').textContent, document.querySelectorAll('#fx path.on').length]"
+    src = (REPO / 'gallery' / '12-drawing.html').read_text()
+    check('drawing: the picture in the markup is the one the script draws',
+          pg.evaluate("h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.querySelector('#fx').innerHTML === document.querySelector('#fx').innerHTML; }", src), True)
+    check('drawing: 30 degrees, 300 N/C, 2 square metres', pg.evaluate(out), ['520', '87', 5])
+    pg.evaluate(SETV, ['#th', '60']); pg.evaluate(SETV, ['#e', '200']); pg.evaluate(SETV, ['#a', '1.5'])
+    check('drawing: 60 degrees halves the flux', pg.evaluate(out), ['150', '50', 1])
+    pg.evaluate(SETV, ['#th', '85']); pg.evaluate(SETV, ['#e', '500']); pg.evaluate(SETV, ['#a', '0.5'])
+    check('drawing: almost edge-on still lets one line through', pg.evaluate(out), ['22', '9', 1])
+    pg.evaluate(SETV, ['#th', '90'])
+    check('drawing: edge-on gives nothing, and the note says so', pg.evaluate(out) + [pg.evaluate("document.querySelector('.k-note').hidden")], ['0', '0', 0, False])
+    check('drawing: no script errors', pg._errs, [])
+
     b.close()
 
 import asyncio, test_load

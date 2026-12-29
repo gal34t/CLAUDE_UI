@@ -199,6 +199,7 @@ This is why the script line belongs in every widget, also in one where nothing r
 | `09-figure.html` | a drawing with numbered captions |
 | `10-hebrew.html` | a right-to-left calculator and form |
 | `11-options.html` | option cards with a suggested pick and buttons that ask the chat |
+| `12-drawing.html` | a hand-made drawing that three sliders move, through `K.calc` and `K.draw` |
 
 `gallery/index.html` shows them all on one page, each in its own frame, in light and dark.
 
