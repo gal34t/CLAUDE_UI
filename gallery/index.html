@@ -578,7 +578,7 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
 :root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
-&lt;h2 class=&quot;sr-only&quot;&gt;Four questions about a team wiki, each with a suggested answer already picked and a box for a note.&lt;/h2&gt;
+&lt;h2 class=&quot;sr-only&quot;&gt;Four questions about a team wiki, each with a suggested answer already picked and a box for a note, and one follow-up that appears only for one answer.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;form class=&quot;k-form&quot; data-title=&quot;Round 1 answers&quot;&gt;
     &lt;fieldset class=&quot;k-q&quot; data-k=&quot;Who writes&quot;&gt;
@@ -588,6 +588,11 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
       &lt;label class=&quot;k-opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot;&gt;&lt;span&gt;&lt;b&gt;A few editors&lt;/b&gt;&lt;small&gt;Fewer mistakes, but fixes wait for an editor.&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
       &lt;label class=&quot;k-opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;q1&quot;&gt;&lt;span&gt;&lt;b&gt;Just me&lt;/b&gt;&lt;i class=&quot;k-tag k-warn&quot;&gt;Hard to undo&lt;/i&gt;&lt;small&gt;No accounts to build. Opening it up later means rebuilding the storage.&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
       &lt;input type=&quot;text&quot; class=&quot;k-in&quot; aria-label=&quot;Who writes: something else, or a note&quot; placeholder=&quot;Something else, or a note&quot;&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset class=&quot;k-q&quot; data-k=&quot;Editors&quot; data-show=&quot;q1=A few editors&quot; hidden&gt;
+      &lt;legend&gt;Who are the editors?&lt;/legend&gt;
+      &lt;p class=&quot;k-why&quot;&gt;I would set up their accounts first.&lt;/p&gt;
+      &lt;input type=&quot;text&quot; class=&quot;k-in&quot; aria-label=&quot;Editors&quot; placeholder=&quot;Names or roles&quot;&gt;
     &lt;/fieldset&gt;
     &lt;fieldset class=&quot;k-q&quot; data-k=&quot;First page&quot;&gt;
       &lt;legend&gt;What should the first page look like?&lt;/legend&gt;

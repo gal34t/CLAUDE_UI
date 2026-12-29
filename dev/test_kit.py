@@ -73,11 +73,14 @@ with sync_playwright() as p:
 
     pg = open_page(b, '06-form.html')
     check('form: summary starts as kept', pg.evaluate("document.querySelector('[data-changed]').textContent"), 'All my suggestions kept')
-    pg.click('text=A few editors'); pg.click('text=Page history'); pg.fill('fieldset:nth-of-type(2) .k-in', 'cards, but with a table of contents')
+    check('form: a hidden follow-up is not an answer', pg.evaluate("K.answers(document.querySelector('.k-form')).map(a => a.key)"), ['Who writes', 'First page', 'Must have', 'Pages at launch'])
+    pg.click('text=A few editors'); pg.click('text=Page history'); pg.fill('[data-k="First page"] .k-in', 'cards, but with a table of contents')
+    check('form: the follow-up appears for its answer', pg.evaluate("document.querySelector('[data-k=Editors]').hidden"), False)
+    pg.fill('[data-k=Editors] .k-in', 'Dana and Omar')
     pg.evaluate(SETV, ['#q4', '35'])
     check('form: summary counts the changes', pg.evaluate("document.querySelector('[data-changed]').textContent"), '3 changed from my suggestions')
     pg.click('[data-submit]')
-    check('form: message', pg.evaluate("window.__sent"), ['Round 1 answers. Who writes: A few editors · First page: Short cards [note: cards, but with a table of contents] · Must have: Search, Page history · Pages at launch: 35 pages · Changed from your suggestions: Who writes, Must have, Pages at launch'])
+    check('form: message', pg.evaluate("window.__sent"), ['Round 1 answers. Who writes: A few editors · Editors: Dana and Omar · First page: Short cards [note: cards, but with a table of contents] · Must have: Search, Page history · Pages at launch: 35 pages · Changed from your suggestions: Who writes, Must have, Pages at launch'])
     pg.click('[data-submit]')
     check('form: a second click does not send twice', pg.evaluate("[window.__sent.length, document.querySelector('[data-submit]').textContent, document.querySelector('.k-sent').textContent.length > 50]"), [1, 'Sent', True])
 
