@@ -298,7 +298,7 @@ python3 dev/release.py             # point the docs at the release line and reco
 
 **Releasing.** A widget loads the kit from a release line: a branch named after the first two numbers of the version, such as `kit-1.2`.
 
-- A fix (1.2.1) moves that branch, so every widget on the line gets it by itself. jsDelivr keeps a branch for up to 12 hours, so that is how long a fix can take to arrive.
+- A fix (1.2.1) moves that branch, so every widget on the line gets it by itself. How long that takes: jsDelivr's servers keep a branch for up to 12 hours, and a browser that already loaded a file from the line may keep its copy for up to 7 days (`cache-control: public, max-age=604800, s-maxage=43200`). A date after a question mark in the address, such as `kit.min.css?d=2912`, makes a browser fetch the file again each day.
 - A release with new parts (1.3.0) opens a new line, `kit-1.3`. A widget written for the new parts then never meets an older copy of the kit. Older lines are moved along as well, for as long as the new release passes with their gallery widgets.
 - Every release also stays at its exact commit, which never changes: the table below.
 
