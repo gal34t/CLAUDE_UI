@@ -56,6 +56,7 @@ LINT = r'''() => {
 }'''
 
 frag = pathlib.Path(a.src).read_text()
+pathlib.Path(a.out).resolve().parent.mkdir(parents=True, exist_ok=True)
 shell = pathlib.Path(a.shell).read_text()
 kit = pathlib.Path(a.kit)
 vendor = pathlib.Path(a.vendor)
