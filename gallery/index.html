@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLAUDE_UI gallery</title>
+<meta name="claude:search" content="A gallery of the CLAUDE_UI kit: stackable blocks for the widgets Claude draws inside chat answers. Eleven sample widgets, each in its own frame, with a light and dark switch: stat tiles, comparisons, a calculator with linked sliders, timelines, forms, data blocks and a Hebrew right-to-left example. A component library showcase, like a style guide page.">
 <style>
 :root{
   --font-sans:"Inter",system-ui,sans-serif;--font-voice:Georgia,"Times New Roman",serif;--font-mono:ui-monospace,"DejaVu Sans Mono",monospace;
@@ -68,6 +69,7 @@ svg .c-red>rect,svg .c-red>circle,svg .c-red>ellipse,svg rect.c-red,svg circle.c
 :root[data-mode=dark] svg .c-gray>rect,:root[data-mode=dark] svg .c-gray>circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue>rect,:root[data-mode=dark] svg .c-blue>circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
 :root[data-mode=dark] svg .c-amber>rect,:root[data-mode=dark] svg .c-amber>circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body{padding:32px 20px 80px}
 main{max-width:712px;margin:0 auto}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
@@ -76,7 +78,7 @@ h1{margin:0}
 section{margin:0 0 40px}
 section h2{margin:0;font-size:16px}
 .file{margin:0 0 10px;font:12px var(--font-mono);color:var(--text-muted)}
-iframe{display:block;width:100%;height:120px;border:0;border-top:.5px solid var(--border);padding-top:12px;color-scheme:normal}
+iframe{display:block;width:100%;height:160px;border:0;border-top:.5px solid var(--border);padding-top:12px}
 .switch{display:inline-flex;gap:2px;padding:3px;border-radius:16px;background:var(--bg-neutral)}
 .switch button{height:28px;padding:0 12px;border:0;border-radius:13px;font-size:13px;color:var(--text-secondary)}
 .switch button[aria-pressed=true]{background:var(--surface-2);color:var(--text-primary)}
@@ -87,8 +89,14 @@ iframe{display:block;width:100%;height:120px;border:0;border-top:.5px solid var(
 <body>
 <main>
 <header><h1>CLAUDE_UI gallery</h1><div class="switch" role="group" aria-label="Mode"><button type="button" data-m="light" aria-pressed="true">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div></header>
-<p class="lead">Every widget below is one file from the gallery folder, shown in its own frame the way the chat would show it. The frame's colors approximate the Claude app.</p>
-<section><h2>Stats and bars</h2><p class="file">gallery/01-stats.html</p><iframe title="Stats and bars" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+<p class="lead">Every widget below is one file from the gallery folder, shown in its own frame the way the chat would show it. The colors approximate the Claude app. Sample data is made up.</p>
+<section><h2>Stats and bars</h2><p class="file">gallery/01-stats.html</p><iframe title="Stats and bars" data-n="01-stats" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Stats and bars&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -150,7 +158,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;01-stats&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;A drive sold as 1 TB shows as 931 GiB, because the box counts in powers of 1000 and the system in powers of 1024.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-grid&quot;&gt;
@@ -166,8 +184,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;/div&gt;
   &lt;p class=&quot;k-src&quot;&gt;The gap between each decimal prefix and its binary twin. Bars are drawn on a 0 to 10% scale.&lt;/p&gt;
 &lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Two options, side by side</h2><p class="file">gallery/02-compare.html</p><iframe title="Two options, side by side" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Two options, side by side</h2><p class="file">gallery/02-compare.html</p><iframe title="Two options, side by side" data-n="02-compare" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Two options, side by side&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -229,7 +255,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;02-compare&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;TCP and UDP side by side: TCP guarantees ordered delivery at a higher cost, UDP sends with no guarantees and less overhead.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-grid&quot; style=&quot;--k-min:240px&quot;&gt;
@@ -245,8 +281,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Linked controls</h2><p class="file">gallery/03-calculator.html</p><iframe title="Linked controls" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Linked controls</h2><p class="file">gallery/03-calculator.html</p><iframe title="Linked controls" data-n="03-calculator" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Linked controls&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -308,7 +352,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;03-calculator&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;LED resistor calculator: a 5 V supply, a red LED and 20 mA need a 150 ohm resistor.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-controls&quot;&gt;
@@ -338,8 +392,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 &lt;script&gt;
 K.calc(s=&gt;{const E=[10,12,15,18,22,27,33,39,47,56,68,82],drop=s.vs-s.vf,exact=drop/(s.ma/1000);let std=0;if(exact&gt;0){const d=Math.pow(10,Math.floor(Math.log10(exact)));std=(E.find(e=&gt;e*d/10&gt;=exact-1e-9)||100)*d/10}return{ok:exact&gt;0,exact:Math.max(exact,0),std,real:std?drop/std*1000:0,mw:std?drop*drop/std*1000:0}})
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Timeline, checklist, steps</h2><p class="file">gallery/04-steps.html</p><iframe title="Timeline, checklist, steps" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Timeline, checklist, steps</h2><p class="file">gallery/04-steps.html</p><iframe title="Timeline, checklist, steps" data-n="04-steps" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Timeline, checklist, steps&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -401,7 +463,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;04-steps&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;A release day plan: a timeline of the day, a checklist to finish before the build, and the four steps of the rollout.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-split&quot;&gt;
@@ -431,8 +503,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;/ol&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>A stepped explainer</h2><p class="file">gallery/05-figure.html</p><iframe title="A stepped explainer" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A stepped explainer</h2><p class="file">gallery/05-figure.html</p><iframe title="A stepped explainer" data-n="05-figure" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A stepped explainer&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -494,7 +574,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;05-figure&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;Binary search for 26 in nine sorted numbers, step by step: each step checks the middle of the range that is left and drops the half that cannot hold it.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-row k-between&quot;&gt;
@@ -514,8 +604,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>A round of questions</h2><p class="file">gallery/06-form.html</p><iframe title="A round of questions" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A round of questions</h2><p class="file">gallery/06-form.html</p><iframe title="A round of questions" data-n="06-form" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A round of questions&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -577,7 +675,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;06-form&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;Four questions about a team wiki, each with a suggested answer already picked and a box for a note, and one follow-up that appears only for one answer.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;form class=&quot;k-form&quot; data-title=&quot;Round 1 answers&quot;&gt;
@@ -622,8 +730,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;/form&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Data blocks</h2><p class="file">gallery/07-data.html</p><iframe title="Data blocks" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Data blocks</h2><p class="file">gallery/07-data.html</p><iframe title="Data blocks" data-n="07-data" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Data blocks&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -685,7 +801,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;07-data&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;Sample data blocks: stat tiles with trend lines, a sortable table, column and part charts, a ring, a range bar, a heat grid and a month calendar.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-grid&quot;&gt;
@@ -731,8 +857,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;p class=&quot;k-src&quot;&gt;Sample data, made up for this page.&lt;/p&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>More blocks</h2><p class="file">gallery/08-more.html</p><iframe title="More blocks" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>More blocks</h2><p class="file">gallery/08-more.html</p><iframe title="More blocks" data-n="08-more" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;More blocks&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -794,7 +928,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;08-more&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;More blocks: notes in four tones, a flow, a tree, a filtered list, flash cards, an accordion, a quote, code and small inline pieces.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-grid&quot; style=&quot;--k-min:240px&quot;&gt;
@@ -845,8 +989,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>A drawing with captions</h2><p class="file">gallery/09-figure.html</p><iframe title="A drawing with captions" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>A drawing with captions</h2><p class="file">gallery/09-figure.html</p><iframe title="A drawing with captions" data-n="09-figure" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;A drawing with captions&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -908,7 +1060,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;09-figure&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;A voltage divider: two resistors in series across the input, with the output taken across the lower one.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;figure class=&quot;k-fig&quot;&gt;
@@ -933,8 +1095,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
     &lt;/ol&gt;
   &lt;/figure&gt;
 &lt;/div&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Right to left</h2><p class="file">gallery/10-hebrew.html</p><iframe title="Right to left" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot; dir=rtl&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Right to left</h2><p class="file">gallery/10-hebrew.html</p><iframe title="Right to left" data-n="10-hebrew" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;he&quot; data-mode=&quot;light&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Right to left&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -996,7 +1166,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.he.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;10-hebrew&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.he.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;מחשבון נגד ל-LED: ספק של 5 וולט, LED אדום וזרם של 20 מיליאמפר צריכים נגד של 150 אוהם.&lt;/h2&gt;
 &lt;div class=&quot;k&quot; dir=&quot;rtl&quot;&gt;
   &lt;div class=&quot;k-controls&quot;&gt;
@@ -1036,8 +1216,16 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 &lt;script&gt;
 K.calc(s=&gt;{const E=[10,12,15,18,22,27,33,39,47,56,68,82],drop=s.vs-s.vf,exact=drop/(s.ma/1000);let std=0;if(exact&gt;0){const d=Math.pow(10,Math.floor(Math.log10(exact)));std=(E.find(e=&gt;e*d/10&gt;=exact-1e-9)||100)*d/10}return{ok:exact&gt;0,exact:Math.max(exact,0),std,real:std?drop/std*1000:0,mw:std?drop*drop/std*1000:0}})
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
-<section><h2>Options with a pick</h2><p class="file">gallery/11-options.html</p><iframe title="Options with a pick" srcdoc="&lt;!doctype html&gt;&lt;html data-mode=&quot;light&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;&lt;style&gt;:root{
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section><h2>Options with a pick</h2><p class="file">gallery/11-options.html</p><iframe title="Options with a pick" data-n="11-options" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-mode=&quot;light&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Options with a pick&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons-outline.min.css&quot;&gt;
+&lt;style&gt;:root{
   --font-sans:&quot;Inter&quot;,system-ui,sans-serif;--font-voice:Georgia,&quot;Times New Roman&quot;,serif;--font-mono:ui-monospace,&quot;DejaVu Sans Mono&quot;,monospace;
   --radius:8px;
   --text-primary:#1a1a1a;--text-secondary:#666666;--text-muted:#878787;--text-disabled:rgba(11,11,11,.3);
@@ -1099,7 +1287,17 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
 :root[data-mode=dark] svg .c-coral&gt;rect,:root[data-mode=dark] svg .c-coral&gt;circle,:root[data-mode=dark] svg rect.c-coral{fill:#712B13;stroke:#F0997B}
 :root[data-mode=dark] svg .c-gray&gt;rect,:root[data-mode=dark] svg .c-gray&gt;circle,:root[data-mode=dark] svg rect.c-gray{fill:#444444;stroke:#B3B3B3}
 :root[data-mode=dark] svg .c-blue&gt;rect,:root[data-mode=dark] svg .c-blue&gt;circle,:root[data-mode=dark] svg rect.c-blue{fill:#0C447C;stroke:#85B7EB}
-:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}body{padding:4px 2px;background:transparent}&lt;/style&gt;&lt;script&gt;window.sendPrompt=t=&gt;parent.postMessage({sent:t},&quot;*&quot;)&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
+:root[data-mode=dark] svg .c-amber&gt;rect,:root[data-mode=dark] svg .c-amber&gt;circle,:root[data-mode=dark] svg rect.c-amber{fill:#633806;stroke:#EF9F27}&lt;/style&gt;
+&lt;style&gt;body{padding:4px 2px;background:transparent}&lt;/style&gt;
+&lt;script&gt;
+window.sendPrompt = t =&gt; parent.postMessage({ sent: t }, &quot;*&quot;);
+addEventListener(&quot;message&quot;, e =&gt; { if (e.data &amp;&amp; e.data.mode) document.documentElement.dataset.mode = e.data.mode; });
+const tell = () =&gt; parent.postMessage({ frame: &quot;11-options&quot;, h: document.body.offsetHeight }, &quot;*&quot;);
+addEventListener(&quot;load&quot;, () =&gt; { new ResizeObserver(tell).observe(document.body); tell(); });
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.css&quot;&gt;
 &lt;h2 class=&quot;sr-only&quot;&gt;Three ways to host a small site, with the middle one suggested, and a button under each to ask for more.&lt;/h2&gt;
 &lt;div class=&quot;k&quot;&gt;
   &lt;div class=&quot;k-grid&quot; style=&quot;--k-min:190px&quot;&gt;
@@ -1126,22 +1324,30 @@ svg .c-red&gt;rect,svg .c-red&gt;circle,svg .c-red&gt;ellipse,svg rect.c-red,svg
   &lt;div class=&quot;k-row k-between k-base&quot;&gt;&lt;span class=&quot;k-xl&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;k-sub&quot;&gt;options, sample prices made up for this page&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;script src=&quot;https://cdn.jsdelivr.net/gh/gal34t/CLAUDE_UI@e33759961878b57664f92422c608d8c0fc7b2ced/kit.min.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;"></iframe></section>
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
 </main>
 <div id="sent" role="status"></div>
 <script>
 const frames = [...document.querySelectorAll('iframe')];
-function fit() { frames.forEach(f => { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 14 + 'px'; } catch (e) {} }); }
+let current = 'light';
 function mode(m) {
+  current = m;
   document.documentElement.dataset.mode = m;
-  frames.forEach(f => { try { f.contentDocument.documentElement.dataset.mode = m; } catch (e) {} });
+  frames.forEach(f => f.contentWindow && f.contentWindow.postMessage({ mode: m }, '*'));
   document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
 }
 document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => mode(b.dataset.m)));
-frames.forEach(f => f.addEventListener('load', fit));
-addEventListener('resize', fit);
-setInterval(fit, 600);
-addEventListener('message', e => { if (e.data && e.data.sent) document.getElementById('sent').textContent = 'Sent to the chat: ' + e.data.sent; });
+frames.forEach(f => f.addEventListener('load', () => f.contentWindow.postMessage({ mode: current }, '*')));
+addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.frame) {
+    const f = frames.find(x => x.dataset.n === d.frame);
+    if (f) f.style.height = d.h + 14 + 'px';
+  }
+  if (d.sent) document.getElementById('sent').textContent = 'Sent to the chat: ' + d.sent;
+});
 if (matchMedia('(prefers-color-scheme: dark)').matches) mode('dark');
 </script>
 </body>
