@@ -80,7 +80,7 @@ if (kit / 'kit.css').exists():
     for c in sorted(used - known): issues.append(f'class {c} is not in the kit')
     if used and 'CLAUDE_UI@' not in frag: issues.append('kit classes are used but the kit is not loaded')
     acts = {'out', 'show', 'on', 'mark', 'dim', 'var', 'step', 'set', 'send', 'go', 'submit', 'timer', 'count', 'page', 'changed', 'points', 'sort', 's', 'k',
-            'title', 'lang', 'unit', 'd', 'v', 'l', 'tip', 'done', 'bleed'}
+            'title', 'lang', 'unit', 'd', 'v', 'l', 'tip', 'done', 'bleed', 'env'}
     for d in sorted(set(re.findall(r'\sdata-([a-z-]+)', frag)) - acts): issues.append(f'data-{d} is not something the kit reads')
 
 FONTS = ''

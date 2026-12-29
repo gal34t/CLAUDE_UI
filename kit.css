@@ -1,4 +1,4 @@
-/* CLAUDE_UI kit 1.0.0: stackable blocks for Claude's inline widgets.
+/* CLAUDE_UI kit 1.1.0: stackable blocks for Claude's inline widgets.
    Wrap a widget in <div class="k">. Blocks carry no outer margins: the container sets the gaps,
    so any block stacks inside any container. Colors come from the app's own tokens, so light and
    dark follow the app. Every selector sits under :where(.k), which keeps specificity low enough

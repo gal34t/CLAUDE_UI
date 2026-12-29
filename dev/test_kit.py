@@ -134,5 +134,8 @@ with sync_playwright() as p:
     check('pager: next works right to left', pg.evaluate("document.querySelector('[data-page]').textContent"), '2 / 3')
 
     b.close()
+
+import asyncio, test_load
+fails += asyncio.run(test_load.main())
 print(f'{fails} failed')
 sys.exit(fails)

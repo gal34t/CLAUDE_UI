@@ -1,18 +1,24 @@
-/* CLAUDE_UI kit runtime 1.0.0.
+/* CLAUDE_UI kit runtime 1.1.0.
    Wires a widget from its markup, so most widgets need no script of their own:
    - every named input inside .k is one value of the state (K.state)
    - K.calc(fn) adds computed values: fn(state) returns {key: value}
+   - K.draw(fn) is the hook for a widget's own parts: fn(values, state) runs now and after every change
    - data-out="key" shows a value, data-show="rule" shows or hides, data-on / data-mark / data-dim="rule"
      set the k-on / k-mark / k-dim state classes, data-var="key" writes a value into the --v style variable
    - data-step, data-set, data-send, data-go, data-timer and data-submit are button actions
    Rules: key, !key, key=a|b, key!=a, key>5, key<=5, joined with &.
    It hides things only after it has loaded, so a widget stays readable while it streams or if
-   this file never arrives. */
+   this file never arrives.
+   It also guards the stylesheet. An app that shows a finished widget in one go fetches the stylesheet
+   and this file together, and this file can win. So it checks that the kit's styles are in, waits a
+   moment if they are not, and then adds the stylesheet that sits next to it. K.css says how it went:
+   ok, late, added or failed. K.env() is a one-line report of that, for a widget to send back. */
 (function () {
   'use strict';
   if (window.K && window.K.v) return;
-  const D = document, calcs = [];
-  const K = window.K = { v: '1.0.0', state: {}, out: {}, sent: [] };
+  const D = document, calcs = [], draws = [], T0 = performance.now(), SELF = D.currentScript;
+  const K = window.K = { v: '1.1.0', state: {}, out: {}, sent: [], css: 'wait' };
+  const SHEET = /\/kit(\.he)?(\.min)?\.css(\?|$)/, SCRIPT = /\/kit(\.min)?\.js(\?|$)/;
   const L = {
     en: { changed: '{n} changed from my suggestions', kept: 'All my suggestions kept', sent: 'Sent', note: 'note', none: 'no answer', diff: 'Changed from your suggestions', same: 'All suggestions kept', done: 'Done' },
     he: { changed: 'שינית {n} מההצעות שלי', kept: 'כל ההצעות שלי נשארו', sent: 'נשלח', note: 'הערה', none: 'בלי תשובה', diff: 'שונה מההצעות שלך', same: 'כל ההצעות נשארו', done: 'נגמר' }
@@ -98,6 +104,7 @@
     calcs.forEach(fn => { try { Object.assign(o, fn(s, o) || {}); } catch (e) { console.error('K.calc', e); } });
     K.state = s; K.out = o;
     paint(o);
+    draws.forEach(fn => { try { fn(o, s); } catch (e) { console.error('K.draw', e); } });
     return o;
   }
   function set(pairs) {
@@ -198,7 +205,8 @@
     if (b._sent) return;
     const parts = a.map(x => x.key + ': ' + (x.v ? x.v + (x.note ? ' [' + w.note + ': ' + x.note + ']' : '') : x.note || '(' + w.none + ')'));
     const diff = a.filter(x => x.changed).map(x => x.key);
-    const msg = (f.dataset.title ? f.dataset.title + '. ' : '') + parts.join(' · ') + ' · ' + (diff.length ? w.diff + ': ' + diff.join(', ') : w.same);
+    const msg = (f.dataset.title ? f.dataset.title + '. ' : '') + parts.join(' · ') + ' · ' + (diff.length ? w.diff + ': ' + diff.join(', ') : w.same)
+      + (f.hasAttribute('data-env') ? ' · [' + env() + ']' : '');
     b._sent = true;
     b.textContent = w.sent;
     $('.k-sent', f).forEach(el => { el.textContent = msg; });
@@ -223,7 +231,56 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('table[data-sort] th')) { e.preventDefault(); sort(e.target); }
   });
 
+  const styled = () => { const k = D.querySelector('.k'); return !k || getComputedStyle(k).getPropertyValue('--k-r').trim() !== ''; };
+  const ownSheet = () => $('link[rel~="stylesheet"]').filter(l => !l.hasAttribute('data-kit-css') && SHEET.test(l.href))[0];
+  function sheetUrl() {
+    const s = SELF && SELF.src ? SELF : $('script[src]').filter(x => SCRIPT.test(x.src))[0], own = ownSheet();
+    const he = !!D.querySelector('.k[dir=rtl]') || !!(own && /\.he\./.test(own.href));
+    if (s) return s.src.replace(/\/kit(\.min)?\.js(\?.*)?$/, he ? '/kit.he.min.css' : '/kit.min.css');
+    return own ? own.href : '';
+  }
+  function guard() {
+    if (styled()) { K.css = 'ok'; return; }
+    const own = ownSheet();
+    let added = null, end = false, ownIn = false;
+    const done = how => {
+      if (end) return;
+      end = true; K.css = how; K.cssMs = Math.round(performance.now() - T0);
+      $('.k .k-pages').forEach(pageCount);
+    };
+    const add = () => {
+      if (end || added) return;
+      const href = sheetUrl();
+      if (!href) { done('failed'); return; }
+      added = D.createElement('link');
+      added.rel = 'stylesheet'; added.href = href; added.setAttribute('data-kit-css', '');
+      added.onerror = () => { if (!styled()) done('failed'); };
+      D.head.appendChild(added);
+    };
+    if (own) { own.addEventListener('load', () => { ownIn = true; }); own.addEventListener('error', add); } else add();
+    (function tick() {
+      if (end) return;
+      if (styled()) { setTimeout(() => done(ownIn || !added ? 'late' : 'added'), 0); return; }
+      const t = performance.now() - T0;
+      if (t > 250) add();
+      if (t > 15000) { done('failed'); return; }
+      setTimeout(tick, 50);
+    })();
+  }
+  function env() {
+    let at = '';
+    try {
+      const end = re => { const e = performance.getEntriesByType('resource').filter(x => re.test(x.name)).map(x => x.responseEnd); return e.length ? Math.round(Math.min(...e)) + ' ms' : 'none'; };
+      at = ' (css ' + end(SHEET) + ', script ' + end(SCRIPT) + ')';
+    } catch (e) { at = ''; }
+    const ua = navigator.userAgent, de = D.documentElement;
+    const app = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Electron/.test(ua) ? 'desktop app' : 'browser';
+    const mode = de.dataset.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark by system' : 'light by system');
+    return ['kit ' + K.v, 'styles ' + K.css + (K.cssMs ? ' ' + K.cssMs + ' ms' : '') + at, app, innerWidth + ' px', mode].join(' · ');
+  }
+
   function init() {
+    guard();
     $('.k .k-pages').forEach(p => {
       p.setAttribute('data-live', '');
       p.tabIndex = 0;
@@ -238,6 +295,8 @@
   }
 
   K.calc = fn => { calcs.push(fn); refresh(); return K; };
+  K.draw = fn => { draws.push(fn); try { fn(K.out, K.state); } catch (e) { console.error('K.draw', e); } return K; };
+  K.env = env;
   K.set = set;
   K.refresh = refresh;
   K.fmt = fmt;

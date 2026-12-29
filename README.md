@@ -19,7 +19,7 @@ It is unofficial: not made or endorsed by Anthropic. It only uses the color and 
 |---|---|---|
 | `kit.min.css` | 4.5 KB | every widget |
 | `kit.he.min.css` | 4.6 KB | Hebrew widgets: the same file with the Heebo font in front |
-| `kit.min.js` | 3.5 KB | only widgets that react: controls, forms, pagers, sortable tables |
+| `kit.min.js` | 4.4 KB | every widget: it wires controls, forms, pagers and sortable tables, and it guards the stylesheet (see below) |
 
 ## How it stacks
 
@@ -159,7 +159,20 @@ A rule is `key`, `!key`, `key=a|b`, `key!=a`, `key>5`, `key<=5`, or several join
 | `data-timer="600"` | a countdown in seconds, started and reset by the button |
 | `data-submit` | sends a `k-form` |
 
-`K.state`, `K.out`, `K.set()`, `K.refresh()` and `K.fmt()` are there for a widget's own script.
+**A widget's own parts.** `K.draw(fn)` is the hook for anything the kit does not draw itself, such as a hand-made SVG: `fn(values, state)` runs once when it is registered and again after every change, after the kit has painted. Compute in `K.calc`, draw in `K.draw`:
+
+```html
+<script>
+K.calc(s => ({ flux: s.e * s.a * Math.cos(s.th * Math.PI / 180) }));
+K.draw(o => document.getElementById('plate').setAttribute('transform', 'rotate(' + -o.th + ' 190 120)'));
+</script>
+```
+
+`K.state`, `K.out`, `K.set()`, `K.refresh()` and `K.fmt()` are there for a widget's own script too.
+
+**The stylesheet guard.** An app that shows a finished widget in one go inserts the markup and then runs the scripts. The stylesheet and the script are then fetched together, and the script can run first. So the script checks that the kit's styles are in. If they are not, it waits a quarter of a second and then adds the stylesheet that sits next to it (`kit.min.css`, or `kit.he.min.css` under `dir="rtl"`). It adds it at once when the widget's own link is missing or fails. `K.css` says how it went: `ok` (the styles were there before the script), `late` (the widget's own link arrived after it), `added` (the kit's copy did the job) or `failed`. `K.env()` returns that as one line, with the load times, the app, the width and the mode. `data-env` on a `k-form` appends that line to the message the form sends.
+
+This is why the script line belongs in every widget, also in one where nothing reacts.
 
 ## Rules a widget should keep
 
@@ -195,7 +208,7 @@ A rule is `key`, `!key`, `key=a|b`, `key!=a`, `key>5`, `key<=5`, or several join
 cd dev && npm install              # fonts, icons and the minifier for the tools below
 python3 dev/preview.py gallery/03-calculator.html out/calc     # lint, then light and dark at 680 and 360 px on one sheet
 python3 dev/preview.py gallery/10-hebrew.html out/he --rtl
-python3 dev/test_kit.py            # runtime checks in a headless browser
+python3 dev/test_kit.py            # runtime checks in a headless browser, and the loading checks of dev/test_load.py
 python3 dev/build.py               # kit.min.css, kit.he.min.css, kit.min.js
 python3 dev/gallery.py             # gallery/index.html
 python3 dev/release.py             # point the docs at the newest build
